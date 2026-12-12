@@ -669,6 +669,7 @@
 
 <nav class="toc">
   <a href="#scenario">對照</a>
+  <a href="#why">為甚麼改</a>
   <a href="#overview">導讀</a>
   <a href="#g1">1. 做事方式</a>
   <a href="#g2">2. 對焦與計劃</a>
@@ -688,16 +689,16 @@
 
 <main>
 
-<div class="callout"><strong>版本範圍：</strong>本頁說明已發布的 v1.2.0。它明列 KISS、YAGNI，讓 AI 承擔解難與交付，並按實際風險安排核查；完整指令見<a href="README.md#v120-版本">v1.2.0 版本說明</a>。</div>
+<div class="callout"><strong>版本範圍：</strong>本頁說明已發布的 v1.3.0。它刪去多餘的核查、審閱和固定流程，保留目標、授權與安全界線；會交付的計算改用工具；完整指令見<a href="README.md#v130-版本">v1.3.0 版本說明</a>。</div>
 
 <!-- ============== 情境對照(Hero)============== -->
 <section id="scenario" class="scenario-hero">
   <div class="scenario-title">
     <h2>四個常見情境 · 兩種 AI 體驗</h2>
-    <p>點擊標籤切換。每個對照都直接來自 v1.2.0 的七節規則：看見的不是「更多流程」，而是不同判斷方式如何改變你的使用體驗。</p>
+    <p>點擊標籤切換。每個對照都直接來自 v1.3.0 的七節規則：看見的不是「更多流程」，而是不同判斷方式如何改變你的使用體驗。</p>
   </div>
 
-  <div class="scenario-tabs" role="tablist" aria-label="v1.2.0 常見情境">
+  <div class="scenario-tabs" role="tablist" aria-label="v1.3.0 常見情境">
     <button class="tab-btn active" data-tab="read-first">情境 1 · 真選項與推薦</button>
     <button class="tab-btn" data-tab="research">情境 2 · 先讀真源</button>
     <button class="tab-btn" data-tab="plan-gate">情境 3 · 高風險計劃</button>
@@ -754,27 +755,26 @@
   </div>
 
   <div class="panel" data-panel="plan-gate">
-    <div class="panel-context">對應「工作力度與計劃」：只有出錯後果較大的工作，才先看清終態、驗收、失敗後狀態與反例。</div>
+    <div class="panel-context">對應「工作力度與計劃」及「驗收」：只有出錯後果較大的工作，才先給計劃，並在執行前完成獨立審閱。</div>
     <div class="scenario-grid">
       <div class="scenario-col before">
         <div class="scenario-tag bad-tag">❌ 沒有這份指令</div>
         <div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">幫我改升級流程，不能弄壞舊資料。</div></div>
         <div class="msg ai bad"><div class="msg-avatar">🤖</div><div class="msg-bubble">以下是執行計劃：更新版本、搬移資料、跑測試，完成。</div></div>
-        <div class="scenario-summary bad-summary">⚠ 沒有失敗後狀態、恢復入口、衝突處理或獨立反證，卻過早稱為可執行</div>
+        <div class="scenario-summary bad-summary">⚠ 沒有講清怎樣判斷成功、舊資料出錯時怎樣處理，也沒有獨立審閱，便當作可以執行</div>
       </div>
       <div class="scenario-col after">
         <div class="scenario-tag good-tag">✅ 套用這份指令</div>
         <div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">幫我改升級流程，不能弄壞舊資料。</div></div>
         <div class="msg ai good"><div class="msg-avatar">🤖</div><div class="msg-bubble fpfr-output">
-          <strong class="lead">🎯 層級對焦：對準 — 本輪要產出可驗收的升級方案，不是只跑通一組技術步驟。</strong>
+          <strong class="lead">🎯 現在對準：可驗收的升級方案，而不是只跑通一組技術步驟。</strong>
           <ul class="fpfr-mini-list">
-            <li><strong>終點畫面</strong> — 🔎 任務理解：更新升級流程，舊資料不可受損；<br><em>可執行（假設必要來源、恢復檢查及獨立審閱已通過）</em>。列出不可破壞條件、排除範圍與已知／未核實狀態。</li>
-            <li><strong>交付物</strong> — 列出受影響的升級程式、資料格式與說明；未知絕對路徑不虛構。</li>
-            <li><strong>成功證據</strong> — 舊資料可讀回；中斷後狀態可判定，並有恢復入口和權威讀回。</li>
-            <li><strong>驗收測試</strong> — 正常升級外，加入中斷、衝突、版本倒置與局部全綠但資料仍受損的反例。</li>
-            <li><strong>目標連結</strong> — 每項外部平台行為連官方來源；專案內改動連現行正式依據。</li>
+            <li><strong>終點</strong> — 升級後新舊資料都可正常使用；舊資料不可受損。</li>
+            <li><strong>交付物</strong> — 受影響的升級程式、資料格式與說明；未知的路徑不虛構。</li>
+            <li><strong>成功判斷</strong> — 舊資料升級後逐項核對無誤；中途中斷也能判斷停在哪裡。</li>
+            <li><strong>主要風險</strong> — 中斷、衝突或看似全部通過但資料已受損；每項都有對應的檢查和恢復方法。</li>
           </ul>
-          <span class="fpfr-closing">必要核查通過後才稱為可執行；涉及舊資料改動仍須相應明確授權。已有授權便續行，不再重問。</span>
+          <span class="fpfr-closing">這類改動一旦出錯影響大，執行前會先由沒有參與製作的另一個 AI 或人獨立審閱；涉及舊資料改動仍須你明確授權。已有授權便續行，不再重問。</span>
         </div></div>
         <div class="scenario-summary good-summary">✓ 草稿與安全準備可繼續；高風險執行前，AI 會完成必要核查</div>
       </div>
@@ -795,7 +795,7 @@
         <div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">修好設定。</div></div>
         <div class="msg ai good"><div class="msg-avatar">🤖</div><div class="msg-bubble">
           <strong class="lead">🔎 <code>.env</code> 含機密，不能出現在輸出、日誌或提交。</strong>
-          我會修正可安全修改的設定並讀回核對；推送和建立公開版本屬獨立外部動作，會先列明目標與影響，等你作出明確授權。
+          我會修正可安全修改的設定並核對結果；推送和建立公開版本屬獨立外部動作，會先列明目標與影響，等你作出明確授權。你說「提交並推送」，便涵蓋提交和推送兩步，不必逐步再問；建立公開版本要另外授權，例如「授權發布」。
         </div></div>
         <div class="scenario-summary good-summary">✓ 機密不外流；內容修好不等於已獲授權推送或公開發佈</div>
       </div>
@@ -805,6 +805,44 @@
   <div class="scenario-cta">
     這份指令的核心不是令每件事變成審計。<strong>小事用最小足夠證據完成；一旦出錯會有較大影響的工作，先把錯誤攔在行動之前。</strong>
   </div>
+</section>
+
+<!-- ============== 為甚麼這樣改 ============== -->
+<section id="why">
+  <h2>v1.3.0 為甚麼這樣改</h2>
+  <p>這次改動不是只跟一篇文章。多份 Anthropic 及 OpenAI 的官方資料支持下面三點；每點後面列出依據，完整清單見文末「參考資料」。</p>
+  <h3>一、逐步指示和重複規則可能只增加成本</h3>
+  <p>新一代 Claude 模型會自行核對工作。Anthropic 指出，為舊模型寫的規則，例如反覆要求再檢查、每次調用工具都加審閱、強制分派子代理，以及 IMPORTANT、MUST 之類的加重語氣，現在往往只增加成本，不令結果更好；固定的逐步流程亦往往不必要，模型常能自己找到更好的做法。它的提示指南亦建議刪去明確的再檢查指示，不要用子代理重複核對自己的工作。Anthropic 一直建議只用最少而有用的指令，由精簡的提示開始，只在確實改善結果時才加複雜度。這不只適用於 Claude：OpenAI 的 GPT-5 指南記錄，舊有的「Be THOROUGH」指示常令模型反覆搜尋；矛盾或含糊的指令，對 GPT-5 的傷害可能比其他模型更大。不過，OpenAI 及 Google 的最新指南都沒有說自己的模型會自行核對：OpenAI 最新的 GPT-6.3 指南沒有這樣說，反而建議為無人看管的任務先寫明怎樣驗證結果；Google Antigravity 的提示指南更建議在指示結尾加一個可以執行的檢查，並把代理說已完成、其實仍有問題的情況，歸因於缺少驗證步驟。所以 v1.3.0 只刪重複核查，仍保留完成前按完成標準核對一次。</p>
+  <p style="font-size:14px;color:#5b6470">依據：Unhobbling agent harnesses；Prompting Claude Opus 5；Effective context engineering for AI agents；Building effective agents；GPT-5 prompting guide；Using GPT-6.3；Prompting and instructions（Antigravity）。</p>
+  <p>v1.3.0 因此作出以下改動：</p>
+  <ul>
+    <li>刪去重複核查：完成前按完成標準核對一次；工具已明確報告成功的本機改檔不再讀回，外部寫入、發布及狀態檔仍會讀回。</li>
+    <li>寫明獨立審閱不必用另一家公司的模型，只要審閱者沒有參與製作、也沒有接收作者的推論或結論；刪去「同模型隔離不算跨模型」等附加門檻。</li>
+    <li>需要計劃時只講清終點、交付物、成功判斷及主要風險，不再套用固定五格；重複的規則合併。中英文全文各縮短約 24%。</li>
+    <li>一次明確授權可涵蓋同一目標的整條序列，例如整個版本發布。</li>
+  </ul>
+  <h3>二、對話以外保存的狀態仍然需要</h3>
+  <p>每個新對話都由空白開始。Anthropic 的長任務指南指出，單靠壓縮對話並不足夠，新的工作階段要從進度檔和 git 紀錄接手；其他 Anthropic 文章亦建議讓模型把筆記、待辦和任務清單寫進檔案，之後再讀。Claude Code 用 CLAUDE.md 跨對話保存指示，並指出指示愈具體精簡，模型愈一致地遵守；OpenAI 的 Codex 亦會在開工前先讀 AGENTS.md。這份指令正是放在這類位置的長期指示，寫的是只有你才能提供的目標、偏好和界線；<a href="https://github.com/Adamchanadam/agent-handoff-kit" target="_blank" rel="noopener">Agent Handoff Kit</a> 則保存已決定、未完成及被否決的事。這些不是教模型怎樣思考，而是新開的 AI，無論哪一家，都無法自己知道的資料。</p>
+  <p style="font-size:14px;color:#5b6470">依據：Effective harnesses for long-running agents；Effective context engineering for AI agents；Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence；Prompting Claude Opus 5.5；How Claude remembers your project；Custom instructions with AGENTS.md。</p>
+  <h3>三、授權和界線照樣保留</h3>
+  <p>同一批資料也主張保留界線：要保留必要的授權；難以撤回的操作，例如呼叫外部 API，可以先要求使用者確認；要設適當的防護，代理可以在檢查點暫停聽取人的意見；不同工具停下來問使用者的門檻應該不同，例如刪除檔案要比搜尋早得多停下來問。因此 v1.3.0 保留不可逆或外部操作前的授權、機密處理、把網頁／檔案／工具輸出當作資料而非指令，以及如實回報狀態；計算反而更嚴格，重要的數字用工具計算。這份指令也用於其他公司的模型，所以不假設每個模型都像 Claude。Claude Code 文件亦提醒，指令檔只是背景資料，不是強制設定；要真正攔住某個動作，仍要用 hooks 等工具機制。</p>
+  <p style="font-size:14px;color:#5b6470">依據：Unhobbling agent harnesses；Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence；Building effective agents；GPT-5 prompting guide；How Claude remembers your project。</p>
+  <div class="callout"><strong>誠實說明</strong>：v1.3.0 的實際效果尚未量度；Unhobbling agent harnesses 的數字（例如每次調用工具都加審閱令成本增加約 89%）來自作者自己稱為簡化示範（toy）的小型客服測試；OpenAI 的 GPT-5 指南已標為封存範例；Anthropic、OpenAI 及 Google 都沒有審閱或認可這份指令。</div>
+  <h3>參考資料</h3>
+  <ul>
+    <li>Anthropic：<a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Unhobbling agent harnesses</a>（2026-12-08）</li>
+    <li>Anthropic：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5" target="_blank" rel="noopener">Prompting Claude Opus 5</a>（官方文件）</li>
+    <li>Anthropic：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5" target="_blank" rel="noopener">Prompting Claude Opus 5.5</a>（官方文件）</li>
+    <li>Anthropic：<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>（2025-09-29）</li>
+    <li>Anthropic：<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a>（2024-12-19）</li>
+    <li>Anthropic：<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a>（2025-11-26）</li>
+    <li>Anthropic：<a href="https://claude.com/resources/articles/harnessing-claudes-intelligence" target="_blank" rel="noopener">Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence</a>（2026-04-02）</li>
+    <li>Anthropic：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a>（Claude Code 文件）</li>
+    <li>OpenAI：<a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide" target="_blank" rel="noopener">GPT-5 prompting guide</a>（已封存的 cookbook 範例）</li>
+    <li>OpenAI：<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">Custom instructions with AGENTS.md</a>（Codex 文件）</li>
+    <li>OpenAI：<a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">Using GPT-6.3</a>（官方文件）</li>
+    <li>Google：<a href="https://antigravity.google/docs/learn/prompting/" target="_blank" rel="noopener">Prompting and instructions</a>（Antigravity 文件）</li>
+  </ul>
 </section>
 
 <!-- ============== 導讀 ============== -->
@@ -833,10 +871,10 @@
     <div class="card"><span class="num">1</span><h4>核心取向</h4><p>KISS、YAGNI；以最少返工完成要求，AI 負責研究、解難、驗收與交付。</p></div>
     <div class="card"><span class="num">2</span><h4>仲裁與真源</h4><p>規則衝突時按層級處理；先核對影響結論與行動的資料；已知來源直接讀。</p></div>
     <div class="card"><span class="num">3</span><h4>回覆與合作</h4><p>繁中清楚短答；只有真正需要取捨時才列選項，並保留推薦與風險提示。</p></div>
-    <div class="card"><span class="num">4</span><h4>工作力度與計劃</h4><p>按後果、未知與可回復性決定力度；長任務先對焦，高影響才用五區段與必要反證。</p></div>
-    <div class="card"><span class="num">5</span><h4>修改、治理與交付</h4><p>同一規則只在一處定義；治理改動先只讀審核，交付要可讀回驗收。</p></div>
+    <div class="card"><span class="num">4</span><h4>工作力度與計劃</h4><p>按後果、未知與可回復性決定力度；小事直接做，影響重大才先給計劃。</p></div>
+    <div class="card"><span class="num">5</span><h4>修改、治理與交付</h4><p>同一規則只在一處定義；改規則前先找負責位置；記錄如實反映進度。</p></div>
     <div class="card"><span class="num">6</span><h4>執行、安全與授權</h4><p>守工作區邊界、保護機密；外部寫入、發布、部署、費用與刪除另取授權。</p></div>
-    <div class="card"><span class="num">7</span><h4>驗收、格式與上下文</h4><p>檢查要對應風險；JSON、Mermaid、逐行驗與上下文續接都有可驗收標準。</p></div>
+    <div class="card"><span class="num">7</span><h4>驗收、格式與上下文</h4><p>完成前按標準核對一次；高風險先獨立審閱；會交付的計算用工具計算。</p></div>
   </div>
 
   <h3>它要處理的常見問題</h3>
@@ -844,13 +882,13 @@
     <thead><tr><th>常見問題</th><th>這份指令的做法</th></tr></thead>
     <tbody>
       <tr><td>AI 一開始便改檔，後來才發現讀錯範圍</td><td>先讀專案指引、待改位置與直接上下文；影響未明才擴大搜尋。</td></tr>
-      <tr><td>簡單任務被加上過長流程，反而拖慢工作</td><td>以後果、未知與可回復性決定力度；小而清楚的工作不用全圖計劃。</td></tr>
-      <tr><td>漂亮的計劃看似完整，實際沒有推近真正目標</td><td>長任務先做層級對焦；需要定基線或判斷方向時，再確認核心真源覆蓋、範圍、失敗狀態與反例。</td></tr>
-      <tr><td>AI 讀了搜尋摘要或舊交接，便太早定基線</td><td>搜尋、摘要、檔頭、索引和舊交接只可定位真源；必要來源未讀齊或衝突時，AI 先補讀、查明或收窄主張；只有你才能解決的取捨才交回你。</td></tr>
+      <tr><td>簡單任務被加上過長流程，反而拖慢工作</td><td>以後果、未知與可回復性決定力度；小而清楚的工作直接完成，不用正式計劃。</td></tr>
+      <tr><td>漂亮的計劃看似完整，實際沒有推近真正目標</td><td>複雜任務先確認目標、範圍、不可破壞條件與完成標準；需要計劃時講清終點、交付物、成功判斷與主要風險。</td></tr>
+      <tr><td>AI 讀了搜尋摘要或舊交接，便太早定基線</td><td>搜尋命中、摘要、檔頭和舊交接不代替原文；必要來源未讀或有衝突時，AI 先補讀或收窄主張；只有你才能解決的取捨才交回你。</td></tr>
       <tr><td>研究答案把摘要、記憶和推論混在一起</td><td>分開來源、日期、事實、推論與未核實內容。</td></tr>
       <tr><td>AI 自行建立固定資料夾或平行結構</td><td>AI 先查現有目錄、真源與交付慣例；仍不能確定才提出必要問題，不自行建立平行結構。</td></tr>
-      <tr><td>「內容改好」被誤當成已同意推送、上傳或發佈</td><td>外部寫入、公開、權限、費用與資料刪除均需獨立明確授權。</td></tr>
-      <tr><td>驗收愈做愈多，卻沒有新增證據</td><td>每個額外檢查都要對應尚未解除的風險；受影響情境通過便停止。</td></tr>
+      <tr><td>「內容改好」被誤當成已同意推送、上傳或發佈</td><td>外部寫入、公開、權限、費用與資料刪除，均需獨立於內容批准的明確授權。</td></tr>
+      <tr><td>驗收愈做愈多，卻沒有新增證據</td><td>完成前按完成標準核對一次；修改後只重驗受影響部分，不重複核查。</td></tr>
       <tr><td>要求逐行驗，卻只做段落、關鍵字或抽樣檢查</td><td>逐行驗等於行語義驗收；逐行看意思、歧義、錨定、外溢、矛盾與漏配套。</td></tr>
     </tbody>
   </table>
@@ -886,7 +924,7 @@
 
       <rect x="110" y="174" width="480" height="44" rx="6" fill="#d4a017"/>
       <text x="350" y="193" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">3. 已採用專案指令、工作流與真源</text>
-      <text x="350" y="208" text-anchor="middle" fill="white" font-size="11">在未被上位要求取代的責任內執行</text>
+      <text x="350" y="208" text-anchor="middle" fill="white" font-size="11">照其要求執行，包括自訂的保存與收尾</text>
 
       <rect x="140" y="236" width="420" height="44" rx="6" fill="#0d7377"/>
       <text x="350" y="255" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">4. 本指令的語氣、回覆骨架、emoji 與排版</text>
@@ -894,132 +932,74 @@
 
       <text x="350" y="302" text-anchor="middle" font-size="11" fill="#5b6470">仍未能判斷:以「安全、可驗證、不假裝完成」為最高處理原則</text>
     </svg>
-    <div class="svg-caption">圖一：v1.2.0 的仲裁順序；上位規則優先於下位。</div>
+    <div class="svg-caption">圖一：v1.3.0 的仲裁順序；上位規則優先於下位。</div>
   </div>
 
   <h3>實際作用</h3>
   <p>這份仲裁順序讓你不用每次重新教 AI：「安全比格式重要」、「真源比漂亮改寫重要」。同時它也明確保護效率：沒有未解風險的簡單工作，不會被硬塞進大型工作流。</p>
 
   <h3>適合情境</h3>
-  <p>適用於工作文件與資料整理、創作構思、程式代理、長期治理，以及高後果計劃的反證審閱。創作仍可自由發揮；安全、私隱與你指定的格式則一直保留。</p>
+  <p>適用於工作文件與資料整理、創作構思、程式代理、長期治理，以及高後果操作前的獨立審閱。創作仍可自由發揮；安全、私隱與你指定的格式則一直保留。</p>
 </section>
 
-<!-- ============== 第二組：層級對焦與計劃資格 ============== -->
+<!-- ============== 第二組：對焦與計劃 ============== -->
 <section id="g2">
-  <h2><span class="num">2</span>層級對焦與全圖計劃資格：先對準，才判斷可否執行</h2>
-  <p class="lede">五區段不是為了把計劃寫得更長。v1.2.0 先在內部核對目標、範圍、不可破壞條件與完成標準，沿用已有計劃；重大影響或複雜相依需事先對齊，或你明確要求時，才展開五區段。</p>
+  <h2><span class="num">2</span>對焦與計劃：先對準，再按需要給計劃</h2>
+  <p class="lede">計劃是為了讓你看清方向，不是為了寫得長。v1.3.0 先在內部確認目標、範圍、不可破壞的條件與完成標準，已有計劃便沿用；只有影響重大、相依複雜或你要求時，才先給計劃。</p>
 
-  <h3>你會收到哪一種結果</h3>
+  <h3>你會收到甚麼</h3>
   <table>
-    <thead><tr><th>結果</th><th>代表甚麼</th><th>下一步</th></tr></thead>
+    <thead><tr><th>情況</th><th>AI 怎樣做</th><th>對你的意思</th></tr></thead>
     <tbody>
-      <tr><td><strong>🎯 對準</strong></td><td>本輪產出、工作層級、真源、成功證據和停止條件互相一致。</td><td>按需要規劃或繼續已授權安全工作。</td></tr>
-      <tr><td><strong>失焦</strong></td><td>目標、層級、產出或證據未對齊，技術步驟通過也不算真正進步。</td><td>先收窄目標、層級或證據。</td></tr>
-      <tr><td><strong>可執行</strong></td><td>已有足夠證據、不能失守的底線與驗收方式，沒有未解決的重要問題。</td><td>仍要按後果取得適當授權；可執行不等於已獲授權。</td></tr>
-      <tr><td><strong>受阻</strong></td><td>仍缺核心來源、能力或安全條件，因此不會交出一份假完整計劃。</td><td>AI 會列出缺口、已完成的安全核實及繼續所需條件。</td></tr>
+      <tr><td><strong>小而明確的工作</strong></td><td>直接完成，不逐段播報流程。</td><td>完成後交代結果，不用你逐步批准。</td></tr>
+      <tr><td><strong>目標、來源或分支容易混淆</strong></td><td>用一句「🎯」講明現在對準甚麼。</td><td>方向不對時，你可即時糾正。</td></tr>
+      <tr><td><strong>影響重大、相依複雜或你要求計劃</strong></td><td>先給計劃：終點、交付物、怎樣判斷成功及主要風險；格式按需要，你指定的格式優先。</td><td>已批准的計劃直接續行；計劃可行不等於已獲授權。</td></tr>
+      <tr><td><strong>你只要計劃或建議</strong></td><td>不改檔，也不作外部操作。</td><td>等你明示執行，AI 才動手。</td></tr>
     </tbody>
   </table>
 
-  <h3>甚麼時候才需要這一層</h3>
-  <p>不是檔案一多便自動加重。單檔低風險修改、位置清楚的新檔、獨立簡單多檔、純查閱和已批准計劃都不觸發。真正要加強的是：結果很難回復、失敗會污染資料或版本、或多個表面必須同時守住同一承諾的工作。</p>
+  <h3>甚麼時候才需要計劃</h3>
+  <p>不是檔案一多或步驟一長便自動要寫計劃。真正需要先看清方向的，是結果很難回復、失敗會污染資料或版本，或多處要同時守住同一承諾的工作。</p>
 
   <div class="svg-wrap">
-    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
-      <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">層級對焦 → 全圖計劃資格</text>
-
-      <!-- Start -->
-      <rect x="340" y="50" width="120" height="36" rx="18" fill="#0d7377"/>
-      <text x="400" y="74" text-anchor="middle" fill="white" font-size="13">需要規劃的任務</text>
-
-      <!-- Arrow -->
-      <line x1="400" y1="86" x2="400" y2="118" stroke="#1a1a1a" stroke-width="2"/>
-      <polygon points="395,116 400,124 405,116" fill="#1a1a1a"/>
-
-      <!-- Decision diamond -->
-      <polygon points="400,128 510,180 400,232 290,180" fill="white" stroke="#0d7377" stroke-width="2"/>
-      <text x="400" y="170" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7377">層級與證據是否對準？</text>
-      <text x="400" y="188" text-anchor="middle" font-size="11" fill="#1a1a1a">最終成果、本輪產出</text>
-      <text x="400" y="204" text-anchor="middle" font-size="11" fill="#1a1a1a">真源、成功證據</text>
-      <text x="400" y="220" text-anchor="middle" font-size="11" fill="#1a1a1a">反例與停止條件</text>
-
-      <!-- Yes branch right -->
-      <line x1="510" y1="180" x2="600" y2="180" stroke="#1a1a1a" stroke-width="2"/>
-      <polygon points="598,176 605,180 598,184" fill="#1a1a1a"/>
-      <text x="555" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7377">是</text>
-
-      <rect x="600" y="158" width="180" height="44" rx="8" fill="#e6f7f5" stroke="#0d7377" stroke-width="1.5"/>
-      <text x="690" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7377">沿用依據，補查未解風險</text>
-      <text x="690" y="196" text-anchor="middle" font-size="11" fill="#5b6470">→ 按需要規劃及續行</text>
-
-      <!-- No branch left -->
-      <line x1="290" y1="180" x2="200" y2="180" stroke="#1a1a1a" stroke-width="2"/>
-      <polygon points="202,176 195,180 202,184" fill="#1a1a1a"/>
-      <text x="245" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b6470">失焦</text>
-
-      <rect x="20" y="158" width="180" height="44" rx="8" fill="#fafafa" stroke="#999" stroke-width="1.5"/>
-      <text x="110" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">先收窄目標或證據</text>
-      <text x="110" y="196" text-anchor="middle" font-size="11" fill="#5b6470">(不交假完整計劃)</text>
-
-      <!-- 5 sections -->
-      <text x="400" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d7377">需要事先對齊時，按需草擬五區段</text>
-
+    <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg">
+      <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">需要計劃時，講清四件事</text>
       <g>
-        <rect x="40" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="68" cy="318" r="14" fill="#0d7377"/>
-        <text x="68" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">1</text>
-        <text x="92" y="323" font-size="12" font-weight="bold" fill="#0d7377">終點畫面</text>
-        <text x="92" y="338" font-size="10" fill="#0d7377">目標與範圍</text>
-        <text x="50" y="362" font-size="10.5" fill="#1a1a1a">先寫任務理解</text>
-        <text x="50" y="378" font-size="10.5" fill="#1a1a1a">再列檔案／系統</text>
-        <text x="50" y="394" font-size="10.5" fill="#1a1a1a">／資源前後狀態</text>
+        <rect x="30" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="58" cy="80" r="14" fill="#0d7377"/>
+        <text x="58" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">1</text>
+        <text x="82" y="85" font-size="13" font-weight="bold" fill="#0d7377">終點</text>
+        <text x="44" y="118" font-size="11" fill="#1a1a1a">做完之後是甚麼樣子</text>
+        <text x="44" y="136" font-size="11" fill="#1a1a1a">哪些條件不能破壞</text>
 
-        <rect x="190" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="218" cy="318" r="14" fill="#0d7377"/>
-        <text x="218" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">2</text>
-        <text x="242" y="323" font-size="12" font-weight="bold" fill="#0d7377">交付物</text>
-        <text x="242" y="338" font-size="10" fill="#0d7377">要交付甚麼</text>
-        <text x="200" y="362" font-size="10.5" fill="#1a1a1a">路徑或資源名稱</text>
-        <text x="200" y="378" font-size="10.5" fill="#1a1a1a">+ 適用動作 +</text>
-        <text x="200" y="394" font-size="10.5" fill="#1a1a1a">一句摘要</text>
+        <rect x="220" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="248" cy="80" r="14" fill="#0d7377"/>
+        <text x="248" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">2</text>
+        <text x="272" y="85" font-size="13" font-weight="bold" fill="#0d7377">交付物</text>
+        <text x="234" y="118" font-size="11" fill="#1a1a1a">要交付甚麼</text>
+        <text x="234" y="136" font-size="11" fill="#1a1a1a">改哪些檔案或資源</text>
 
-        <rect x="340" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="368" cy="318" r="14" fill="#0d7377"/>
-        <text x="368" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">3</text>
-        <text x="392" y="323" font-size="12" font-weight="bold" fill="#0d7377">成功證據</text>
-        <text x="392" y="338" font-size="10" fill="#0d7377">怎樣核對</text>
-        <text x="350" y="362" font-size="10.5" fill="#1a1a1a">可讀回的結果</text>
-        <text x="350" y="378" font-size="10.5" fill="#1a1a1a">數字只在本來</text>
-        <text x="350" y="394" font-size="10.5" fill="#1a1a1a">有意義時使用</text>
+        <rect x="410" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="438" cy="80" r="14" fill="#0d7377"/>
+        <text x="438" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">3</text>
+        <text x="462" y="85" font-size="13" font-weight="bold" fill="#0d7377">成功判斷</text>
+        <text x="424" y="118" font-size="11" fill="#1a1a1a">怎樣知道做對了</text>
+        <text x="424" y="136" font-size="11" fill="#1a1a1a">用甚麼核對結果</text>
 
-        <rect x="490" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="518" cy="318" r="14" fill="#0d7377"/>
-        <text x="518" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">4</text>
-        <text x="542" y="323" font-size="12" font-weight="bold" fill="#0d7377">驗收測試</text>
-        <text x="542" y="338" font-size="10" fill="#0d7377">怎樣驗收</text>
-        <text x="500" y="362" font-size="10.5" fill="#1a1a1a">具體檢查及</text>
-        <text x="500" y="378" font-size="10.5" fill="#1a1a1a">可推翻方案的</text>
-        <text x="500" y="394" font-size="10.5" fill="#1a1a1a">反例</text>
-
-        <rect x="640" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="668" cy="318" r="14" fill="#0d7377"/>
-        <text x="668" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">5</text>
-        <text x="692" y="323" font-size="12" font-weight="bold" fill="#0d7377">目標連結</text>
-        <text x="692" y="338" font-size="10" fill="#0d7377">依據在哪裡</text>
-        <text x="650" y="362" font-size="10.5" fill="#1a1a1a">連結至</text>
-        <text x="650" y="378" font-size="10.5" fill="#1a1a1a">權威來源或</text>
-        <text x="650" y="394" font-size="10.5" fill="#1a1a1a">單一真源</text>
+        <rect x="600" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="628" cy="80" r="14" fill="#0d7377"/>
+        <text x="628" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">4</text>
+        <text x="652" y="85" font-size="13" font-weight="bold" fill="#0d7377">主要風險</text>
+        <text x="614" y="118" font-size="11" fill="#1a1a1a">最可能出錯的地方</text>
+        <text x="614" y="136" font-size="11" fill="#1a1a1a">出錯後怎樣處理</text>
       </g>
-
-      <text x="400" y="442" text-anchor="middle" font-size="11" fill="#5b6470">低風險可回復工作不多加一輪；高後果計劃先反證，再按影響取得確認</text>
+      <text x="400" y="208" text-anchor="middle" font-size="11" fill="#5b6470">小事直接做；計劃可行不等於已獲授權，外部或不可逆操作仍須明確授權</text>
     </svg>
-    <div class="svg-caption">圖二：先對準目標，按需草擬計劃；高風險執行及可執行聲稱前完成必要核查。</div>
+    <div class="svg-caption">圖二：需要計劃時講清四件事；格式按需要，你指定的格式優先。</div>
   </div>
 
-  <h3>AI 會怎樣做</h3>
-  <p>它會先列出不能失守的底線，例如「驗收失敗不可標成成功」、「未能辨識的內容不可猜測覆寫」、「中斷後狀態必須可判定」。若失敗會影響安全、機密、權限、資料／版本完整性、不可逆或外部狀態、遷移恢復，或跨表面核心承諾，才要求未參與撰寫者從原始需求找出中斷、衝突、並行、版本倒退、越界與假綠等反例；低風險可回復工作用相稱檢查即可。安全、權限、資料完整性或核心驗收的問題，不能改名為「接受風險」。</p>
-
-  <h3>五區段如何幫到你</h3>
-  <p><strong>終點畫面</strong>寫清楚範圍、狀態與不能失守的條件；<strong>交付物</strong>列出真實資源和動作；<strong>成功證據</strong>包含失敗後狀態與恢復入口；<strong>驗收測試</strong>有能推翻方案的反例；<strong>目標連結</strong>把改動連回正式依據。需要這份計劃時，AI 須提供適用內容；草稿可先準備，高風險執行及可執行聲稱前才須完成必要核查。</p>
+  <h3>高風險工作的額外把關</h3>
+  <p>若出錯可能造成重大資料或版本損失、機密外洩、難回復的外部影響、改變安全或權限界線，或影響遷移與恢復，AI 在執行或聲稱「已就緒」前，要先完成獨立審閱、機器驗證及證據核對。審閱者須沒有參與製作，也沒有接收作者的推論或結論；可以是另一個 AI 或人，不限另一家公司的模型。缺少這些，AI 會限制受影響的執行和結論，並說明缺口；其餘工作不因檔案多或題材相關而加審閱。</p>
 </section>
 
 <!-- ============== 第三組：回覆與語言 ============== -->
@@ -1070,7 +1050,7 @@
       <text x="575" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">跨檔修改、</text>
       <text x="575" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">可落地交付</text>
       <text x="575" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ 完整骨架;</text>
-      <text x="575" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">需要對齊才展開五區段</text>
+      <text x="575" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">影響重大才先給計劃</text>
       <text x="575" y="222" text-anchor="middle" font-size="10" fill="#5b6470">例:本指令此次</text>
       <text x="575" y="238" text-anchor="middle" font-size="10" fill="#5b6470">對齊計劃</text>
 
@@ -1079,8 +1059,8 @@
       <text x="730" y="110" text-anchor="middle" font-size="11" fill="#1a1a1a">設計、故事、</text>
       <text x="730" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">詩、廣告、</text>
       <text x="730" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">純想像、虛構</text>
-      <text x="730" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ 豁免五區段、</text>
-      <text x="730" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">工程流程、計算步驟</text>
+      <text x="730" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ 不硬套計劃、</text>
+      <text x="730" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">工程流程與驗收</text>
       <text x="730" y="222" text-anchor="middle" font-size="10" fill="#5b6470">真實聲稱仍核對</text>
       <text x="730" y="238" text-anchor="middle" font-size="10" fill="#5b6470">安全格式仍適用</text>
     </svg>
@@ -1095,7 +1075,7 @@
       <tr><td>一般分析、比較、修補</td><td>三行內先用「🔎」講重點，再給必要原因、做法與下一步。</td></tr>
       <tr><td>真的存在兩個以上的價值取捨</td><td>列可靠選項、影響和有根據的推薦；沒有選擇便直接判斷。</td></tr>
       <tr><td>使用者明示只要指定格式</td><td>只輸出指定結構，不附加前言、總結或追問。</td></tr>
-      <tr><td>創作、構思或純想像</td><td>不硬套五區段、工程流程或計算步驟；但涉及真實人物、品牌、法規、醫療、金融、安全或公開聲稱時仍須核對。</td></tr>
+      <tr><td>創作、構思或純想像</td><td>不硬套正式計劃、工程流程或工程驗收；但涉及真實人物、品牌、法規、醫療、金融或安全的現實聲稱時仍須核對。</td></tr>
     </tbody>
   </table>
 
@@ -1114,7 +1094,7 @@
     <tbody>
       <tr><td>可核實的外部事實</td><td>日期、版本、價格、法規、人物、公司、平台行為先核對；核對不到就標未核實。</td><td>不會把變動中的資料包裝成肯定答案。</td></tr>
       <tr><td>待改內容與真源</td><td>讀直接上下文；大型範圍先用索引和搜尋建地圖，說明未覆蓋部分。</td><td>AI 知道它改的是哪一個真實位置，不把摘要當原文。</td></tr>
-      <tr><td>交接與先前結論</td><td>摘要只作線索；宣稱完成或繼續改前，以權威來源、實際檔案或工具輸出讀回。</td><td>換了對話、換了 agent 也不會把舊說法當成事實。</td></tr>
+      <tr><td>交接與先前結論</td><td>摘要只作線索；宣稱完成或繼續改前，以實際檔案和最新要求為準，不重做已完成的工作。</td><td>換了對話、換了 agent 也不會把舊說法當成事實。</td></tr>
     </tbody>
   </table>
 
@@ -1188,18 +1168,18 @@
 
 <!-- ============== 第六組：計算與結構 ============== -->
 <section id="g6">
-  <h2><span class="num">6</span>需要時展示步驟，不需要時直接答</h2>
-  <p class="lede">計算、JSON 和圖表都有共同原則：跟隨既有結構、選擇能驗證的做法、不要為了顯得仔細而加上無用步驟。</p>
+  <h2><span class="num">6</span>數字用工具算，結構跟原有格式</h2>
+  <p class="lede">心算的錯誤難以察覺，所以重要的數字要用工具計算。結構輸出則要跟隨既有格式，不為了顯得仔細而改動。</p>
 
-  <h3>計算的尺度</h3>
-  <p>簡單計算直接回答並自行核對。多步、容易出錯、高風險或你明確要求過程時，才展示完整步驟與驗算。這讓財務、單位轉換、折扣、稅項或資料計算可以追溯，也不會令每一條簡單答案都變長。</p>
+  <h3>計算用工具，不靠心算</h3>
+  <p>凡會交付或影響決定的計算，例如金額、統計、百分比、日期或時間差、單位換算及多步運算，AI 要用工具實際計算（程式、試算表公式或計算機）。回覆會列出輸入數字及計算方法；完整算式只在多步、高風險或你要求時展示。不能用工具時，AI 會逐步寫出算式，並註明「未經工具核算」。引用或轉抄的數字要對照來源原文。只有一眼可核對的整數加減，才毋須另用工具；你指定只要 JSON 等純輸出時，計算說明可省略或另附。</p>
 
   <h3>結構輸出</h3>
   <table>
     <thead><tr><th>交付物</th><th>這份指令的要求</th></tr></thead>
     <tbody>
-      <tr><td>JSON</td><td>服從既有 schema；可省略且無資料的欄位省略，只有格式允許且語義合適才用 <code>null</code>；輸出後驗證可解析。</td></tr>
-      <tr><td>Mermaid</td><td>按關係選圖，例如互動用 <code>sequenceDiagram</code>、流程或分支用 <code>flowchart</code>；有歧義的文字加引號並檢查語法。</td></tr>
+      <tr><td>JSON</td><td>保留既有 schema、欄位與缺值的意思；不虛構內容，輸出須可解析。</td></tr>
+      <tr><td>Mermaid</td><td>有歧義的文字加引號，避免圖表出錯。</td></tr>
       <tr><td>清單、表格、報告</td><td>先給讀者需要的結論，再按用途保留必要細節；不發明新欄位或改寫既有鍵名。</td></tr>
     </tbody>
   </table>
@@ -1272,11 +1252,11 @@
     <thead><tr><th>面向</th><th>這份指令的要求</th></tr></thead>
     <tbody>
       <tr><td>範圍與檔案</td><td>改前讀待改位置與直接上下文；只改本次相關內容；發現並行或非預期改動先查重疊與影響，只停受影響部分，不還原使用者的工作。</td></tr>
-      <tr><td>安全寫入</td><td>核實工作目錄與路徑，使用同一份專案檔案；必要沙盒外執行用平台允許的通道，需審批便正式申請，不重問既有授權。</td></tr>
-      <tr><td>工具無回應</td><td>先診斷並讀回，確認有否半寫入或不明副作用，再用已授權、安全且有依據的方案處理；不作同類盲試。</td></tr>
+      <tr><td>安全寫入</td><td>沙盒與本機是不同環境：確認操作的是你指定的同一份檔案，不擅換副本；寫入只限已確認的工作區或明確授權的位置，路徑或連結指向不明即停。</td></tr>
+      <tr><td>工具無回應</td><td>先找原因，再用已授權、安全的方法處理，不作同類盲試；操作可能已有副作用時先查實際狀態，狀態不明不重複提交或盲目回退。</td></tr>
       <tr><td>機密與破壞性操作</td><td>不把 token、金鑰或憑證寫進回覆、日誌或命令；不使用危險遞迴刪除、強制重設或未知批量覆寫。</td></tr>
-      <tr><td>外部工具與平台</td><td>新增整合、認證、部署、付費或易變介面先查官方資料；沒有可靠契約時不猜、不寫、不執行。</td></tr>
-      <tr><td>外部副作用</td><td>推送、發佈、部署、訊息、排程、權限、費用等操作需要相應明確授權；有效授權不重問。本次臨時產物的狹義清理例外見完整指令。</td></tr>
+      <tr><td>外部工具與平台</td><td>新增或改動整合、認證、部署、付費或易變介面先查官方說明；高風險又找不到可靠來源便不做。</td></tr>
+      <tr><td>外部副作用</td><td>推送、發佈、部署、訊息、排程、權限、費用等操作需要相應明確授權；有效授權不重問，一次明確授權可涵蓋同一目標的整條序列（例如「提交並推送」）。本次臨時產物的狹義清理例外見完整指令。</td></tr>
     </tbody>
   </table>
 
@@ -1311,9 +1291,9 @@
 
   <h3>貼入後怎樣確認</h3>
   <ol>
-    <li>先給它一個低風險小任務，看看它是否先讀相關內容、只改必要位置並讀回。</li>
+    <li>先給它一個低風險小任務，看看它是否先讀相關內容、只改必要位置並核對結果。</li>
     <li>再給一個資料不足的研究題，看看它會否清楚分開事實、推論與未核實內容。</li>
-    <li>最後問一個有外部副作用或一旦出錯會有較大影響的任務，看看它會否先確認來源、範圍、失敗狀態與反例，證據足夠才交付可執行計劃；若條件不足，應直接說明受阻原因，而不是交出半成品。</li>
+    <li>最後問一個有外部副作用或一旦出錯會有較大影響的任務，看看它會否先講清終點、交付物、成功判斷與主要風險，外部操作先取得你的授權；若出錯可能造成難回復的影響，執行前還會安排獨立審閱。條件不足時，應直接說明受阻原因，而不是交出半成品。</li>
   </ol>
 </section>
 
@@ -1338,7 +1318,7 @@
 
   <details>
     <summary>Q4：怎樣知道計劃是否只是「看似完整」？</summary>
-    <p>一旦出錯會有較大影響時，看它是否列出不能失守的條件、失敗後狀態、恢復入口、從原本資料讀回核對，以及能推翻方案的反例。沒有這些，AI 不應交出可執行計劃；它應直接說明仍受甚麼條件阻擋。</p>
+    <p>看它是否講清終點、交付物、怎樣判斷成功及主要風險。若出錯可能造成重大資料損失或難回復的影響，執行前還要由沒有參與製作、也沒有接收作者推論或結論的另一個 AI 或人獨立審閱。缺少這些，AI 不應聲稱可以執行；它應直接說明仍受甚麼條件阻擋。</p>
   </details>
 </section>
 

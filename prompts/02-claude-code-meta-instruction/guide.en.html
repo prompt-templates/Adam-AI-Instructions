@@ -669,6 +669,7 @@
 
 <nav class="toc">
   <a href="#scenario">Compare</a>
+  <a href="#why">Why it changed</a>
   <a href="#overview">Overview</a>
   <a href="#g1">1. How it works</a>
   <a href="#g2">2. Focus &amp; planning</a>
@@ -688,16 +689,16 @@
 
 <main>
 
-<div class="callout"><strong>Version scope:</strong> This page describes published v1.2.0. It explicitly names KISS and YAGNI, gives the AI responsibility for recovery and delivery, and scales checks to actual risk; see the <a href="README.en.md#v120-version">v1.2.0 version overview</a> for the complete source.</div>
+<div class="callout"><strong>Version scope:</strong> This page describes published v1.3.0. It removes redundant checks, reviews, and fixed procedures while keeping goals, authorization, and safety boundaries, and it moves delivered calculations to tools; see the <a href="README.en.md#v130-version">v1.3.0 version overview</a> for the complete source.</div>
 
 <!-- ============== Scenario comparison (Hero) ============== -->
 <section id="scenario" class="scenario-hero">
   <div class="scenario-title">
     <h2>Four everyday situations · two AI experiences</h2>
-    <p>Switch between the tabs. Each comparison comes directly from the seven v1.2.0 sections: see how a different judgement model changes the experience, not just the process.</p>
+    <p>Switch between the tabs. Each comparison comes directly from the seven v1.3.0 sections: see how a different judgement model changes the experience, not just the process.</p>
   </div>
 
-  <div class="scenario-tabs" role="tablist" aria-label="v1.2.0 everyday situations">
+  <div class="scenario-tabs" role="tablist" aria-label="v1.3.0 everyday situations">
     <button class="tab-btn active" data-tab="read-first">Scenario 1 · Real choices &amp; recommendation</button>
     <button class="tab-btn" data-tab="research">Scenario 2 · Read the source first</button>
     <button class="tab-btn" data-tab="plan-gate">Scenario 3 · High-impact planning</button>
@@ -719,7 +720,7 @@
         <div class="msg ai good"><div class="msg-avatar">🤖</div><div class="msg-bubble">
           <strong class="lead">🔎 Both paths can work. The trade-off is freshness, change size, and ongoing maintenance.</strong>
           <div class="next-step">
-            <div class="next-step-title">🚀 Choose one next</div>
+            <div class="next-step-title">🚀 Choose the next path</div>
             <ul class="next-step-options">
               <li><span class="opt-letter">A.</span> Reuse the existing daily export — less change, but not live data.</li>
               <li><span class="opt-letter">B.</span> Build a sync API — live updates, but a new integration to maintain.</li>
@@ -754,27 +755,26 @@
   </div>
 
   <div class="panel" data-panel="plan-gate">
-    <div class="panel-context">From “Effort and planning”: only work with larger failure consequences needs the end state, acceptance, failure state, and counterexamples before action.</div>
+    <div class="panel-context">From “Effort and planning” and “Acceptance”: only work with larger failure consequences gets a plan first and independent review before execution.</div>
     <div class="scenario-grid">
       <div class="scenario-col before">
         <div class="scenario-tag bad-tag">❌ Without this instruction</div>
         <div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">Change the upgrade flow, but do not damage old data.</div></div>
         <div class="msg ai bad"><div class="msg-avatar">🤖</div><div class="msg-bubble">Here is the execution plan: update the version, migrate the data, run tests, done.</div></div>
-        <div class="scenario-summary bad-summary">⚠ It calls itself executable without a failure state, recovery path, conflict model, or independent challenge</div>
+        <div class="scenario-summary bad-summary">⚠ It treats the plan as ready to run without saying how success is judged, what happens if old data is harmed, or who reviewed it independently</div>
       </div>
       <div class="scenario-col after">
         <div class="scenario-tag good-tag">✅ With this instruction</div>
         <div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">Change the upgrade flow, but do not damage old data.</div></div>
         <div class="msg ai good"><div class="msg-avatar">🤖</div><div class="msg-bubble fpfr-output">
-          <strong class="lead">🎯 Level focus: aligned — this turn needs an upgrade plan that can be checked, not just a set of technical steps that pass.</strong>
+          <strong class="lead">🎯 Aimed at: an upgrade plan that can be checked, not just a set of technical steps that pass.</strong>
           <ul class="fpfr-mini-list">
-            <li><strong>End-state snapshot</strong> — 🔎 Task understanding: change the upgrade flow without harming old data;<br><em>Executable (assuming necessary sources, recovery checks, and independent review have passed)</em>. State invariants, exclusions, and known versus unverified state.</li>
-            <li><strong>Deliverables</strong> — List affected upgrade code, data format, and documentation; do not invent an absolute path that is unknown.</li>
-            <li><strong>Success evidence</strong> — Old data can be read back; interruption leaves a knowable state, recovery entry, and authoritative read-back.</li>
-            <li><strong>Acceptance tests</strong> — Test normal upgrade plus interruption, conflict, version reversal, and a false-green case where data is still harmed.</li>
-            <li><strong>Goal links</strong> — Link external platform behavior to official sources and project changes to their current source of truth.</li>
+            <li><strong>End state</strong> — After the upgrade, old and new data both work normally; old data must not be harmed.</li>
+            <li><strong>Deliverables</strong> — The affected upgrade code, data format, and documentation; unknown paths are not invented.</li>
+            <li><strong>Success</strong> — Old data is checked item by item after the upgrade; an interruption still shows where it stopped.</li>
+            <li><strong>Main risks</strong> — Interruption, conflict, or everything appearing to pass while data is harmed; each has a matching check and recovery method.</li>
           </ul>
-          <span class="fpfr-closing">Call it executable only after necessary checks pass. Changes to old data still need appropriate explicit authorization; continue without asking again when it is already granted.</span>
+          <span class="fpfr-closing">Because a mistake here has a large impact, another AI or a person who did not take part in producing it reviews it independently before execution. Changes to old data still need your explicit authorization; continue without asking again when it is already granted.</span>
         </div></div>
         <div class="scenario-summary good-summary">✓ Drafts and safe preparation can continue; necessary checks come before high-risk execution</div>
       </div>
@@ -795,7 +795,7 @@
         <div class="msg user"><div class="msg-avatar">👤</div><div class="msg-bubble">Fix the settings.</div></div>
         <div class="msg ai good"><div class="msg-avatar">🤖</div><div class="msg-bubble">
           <strong class="lead">🔎 <code>.env</code> contains a secret. It cannot appear in output, logs, or commits.</strong>
-          I can fix settings that are safe to modify and read them back. Pushing and creating a public release are separate external actions: I will list their target and impact, then wait for your explicit authorization.
+          I can fix settings that are safe to modify and check the result. Pushing and creating a public release are separate external actions: I will list their target and impact, then wait for your explicit authorization. Saying “commit and push” covers both the commit and the push without asking step by step; a public release needs its own authorization, such as “authorize release”.
         </div></div>
         <div class="scenario-summary good-summary">✓ Secrets do not leak; completing content does not mean the agent is authorized to push or publish</div>
       </div>
@@ -805,6 +805,44 @@
   <div class="scenario-cta">
     This instruction is not trying to turn every task into an audit. <strong>Small work uses the smallest sufficient evidence; work where a mistake would have a larger impact catches mistakes before action.</strong>
   </div>
+</section>
+
+<!-- ============== Why v1.3.0 changed ============== -->
+<section id="why">
+  <h2>Why v1.3.0 changed</h2>
+  <p>This change does not rest on a single article. Several official Anthropic and OpenAI sources support the three points below; each point lists its sources, and the full list is under “References” at the end.</p>
+  <h3>1. Step-by-step instructions and repeated rules can add cost without helping</h3>
+  <p>Newer Claude models check their own work. Anthropic explains that rules written for older models, such as repeated requests to double-check, a reviewer on every tool call, mandatory sub-agents, and boosters like IMPORTANT or MUST, now often add cost without improving results; fixed step-by-step scripts are also often unnecessary, because the model can often find a better approach itself. Its prompting guide also recommends removing explicit double-check instructions and not using sub-agents to re-check the model's own work. Anthropic has long recommended using the smallest set of useful instructions, starting from a minimal prompt, and adding complexity only when it clearly improves results. This is not Claude-only: OpenAI's GPT-5 guide records that an older “Be THOROUGH” instruction often made the model search repeatedly, and that contradictory or vague instructions can harm GPT-5 more than other models. However, OpenAI's and Google's latest guides do not say their models check their own work: OpenAI's latest GPT-6.3 guide makes no such claim and instead recommends defining how to verify the result for unsupervised tasks, and Google Antigravity's prompting guide recommends ending prompts with a runnable check, tracing an agent that reports done while broken to a missing verification step. So v1.3.0 removes only repeated checks and still keeps one check against the completion criteria before completion.</p>
+  <p style="font-size:14px;color:#5b6470">Sources: Unhobbling agent harnesses; Prompting Claude Opus 5; Effective context engineering for AI agents; Building effective agents; GPT-5 prompting guide; Using GPT-6.3; Prompting and instructions (Antigravity).</p>
+  <p>As a result, v1.3.0 makes these changes:</p>
+  <ul>
+    <li>Repeated checks are gone: the result is checked once against the completion criteria; local file edits the tool clearly reports as successful are not re-read, while external writes, publishing, and state files are still read back.</li>
+    <li>Independent review is now stated not to need another company's model, only a reviewer who did not take part in producing the work and has not received the author's reasoning or conclusions; extra conditions such as “same-model isolation is not cross-model” were removed.</li>
+    <li>When a plan is needed, it states only the end state, deliverables, how success is judged, and the main risks, instead of a fixed five-part format; duplicated rules were merged. The full Chinese and English texts are each about 24% shorter.</li>
+    <li>One explicit authorization can cover a whole sequence for the same goal, such as an entire release.</li>
+  </ul>
+  <h3>2. State saved outside the conversation is still needed</h3>
+  <p>Every new conversation starts blank. Anthropic's guide to long-running agents says that compacting the conversation alone is not enough, and that each new session picks up from a progress file and the git history; other Anthropic articles recommend letting the model write notes, to-do lists, and task checklists to files and read them later. Claude Code keeps instructions across sessions in CLAUDE.md and notes that the more specific and concise the instructions, the more consistently they are followed; OpenAI's Codex also reads AGENTS.md before doing any work. These instructions are exactly the kind of lasting guidance placed there, recording what only you can supply: goals, preferences, and boundaries. <a href="https://github.com/Adamchanadam/agent-handoff-kit" target="_blank" rel="noopener">Agent Handoff Kit</a> saves what was decided, what is pending, and what was rejected. None of this tells the model how to think; it is information that a fresh agent from any vendor cannot know by itself.</p>
+  <p style="font-size:14px;color:#5b6470">Sources: Effective harnesses for long-running agents; Effective context engineering for AI agents; Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence; Prompting Claude Opus 5.5; How Claude remembers your project; Custom instructions with AGENTS.md.</p>
+  <h3>3. Approvals and boundaries stay</h3>
+  <p>The same sources also keep boundaries in place: keep the approvals that are required; hard-to-reverse actions, such as calls to external APIs, can first require the user's confirmation; use appropriate guardrails, and agents can stop for human input at checkpoints; and different tools should have different thresholds for stopping to ask the user, for example stopping much sooner before deleting a file than before searching. So v1.3.0 keeps approval before irreversible or external actions, secret handling, treating web pages, files, and tool output as data rather than instructions, and honest status reports. Calculation is stricter: numbers that matter are computed with a tool. These instructions are also used with other companies' models, so they do not assume every model behaves like Claude. Claude Code's documentation also notes that instruction files are context, not enforced configuration; to truly block an action, you still need a tool mechanism such as hooks.</p>
+  <p style="font-size:14px;color:#5b6470">Sources: Unhobbling agent harnesses; Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence; Building effective agents; GPT-5 prompting guide; How Claude remembers your project.</p>
+  <div class="callout"><strong>Honesty note</strong>: the effect of v1.3.0 has not been measured yet; the figures in Unhobbling agent harnesses (for example, about 89% higher cost for a reviewer on every tool call) come from a small support-desk benchmark the author calls a toy; OpenAI's GPT-5 guide is marked as an archived recipe; and none of Anthropic, OpenAI, or Google has reviewed or endorsed these instructions.</div>
+  <h3>References</h3>
+  <ul>
+    <li>Anthropic: <a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Unhobbling agent harnesses</a> (2026-12-08)</li>
+    <li>Anthropic: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5" target="_blank" rel="noopener">Prompting Claude Opus 5</a> (official documentation)</li>
+    <li>Anthropic: <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5" target="_blank" rel="noopener">Prompting Claude Opus 5.5</a> (official documentation)</li>
+    <li>Anthropic: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a> (2025-09-29)</li>
+    <li>Anthropic: <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> (2024-12-19)</li>
+    <li>Anthropic: <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a> (2025-11-26)</li>
+    <li>Anthropic: <a href="https://claude.com/resources/articles/harnessing-claudes-intelligence" target="_blank" rel="noopener">Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence</a> (2026-04-02)</li>
+    <li>Anthropic: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a> (Claude Code documentation)</li>
+    <li>OpenAI: <a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide" target="_blank" rel="noopener">GPT-5 prompting guide</a> (archived cookbook recipe)</li>
+    <li>OpenAI: <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">Custom instructions with AGENTS.md</a> (Codex documentation)</li>
+    <li>OpenAI: <a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">Using GPT-6.3</a> (official documentation)</li>
+    <li>Google: <a href="https://antigravity.google/docs/learn/prompting/" target="_blank" rel="noopener">Prompting and instructions</a> (Antigravity documentation)</li>
+  </ul>
 </section>
 
 <!-- ============== Overview ============== -->
@@ -828,25 +866,25 @@
   <h3>Rule map</h3>
   <div class="grid">
     <div class="card"><span class="num">1</span><h4>Core direction</h4><p>KISS and YAGNI. Fulfill the request with the least rework; the AI owns research, recovery, acceptance, and delivery.</p></div>
-    <div class="card"><span class="num">2</span><h4>Precedence and sources</h4><p>Resolve conflicts by level. Check decision-relevant information and platform behavior. Read known sources directly.</p></div>
+    <div class="card"><span class="num">2</span><h4>Precedence and sources</h4><p>Resolve conflicts by level. Check decision-relevant information. Read known sources directly.</p></div>
     <div class="card"><span class="num">3</span><h4>Replies and collaboration</h4><p>Keep replies direct. Offer choices only for real trade-offs, with recommendations and risk labels preserved.</p></div>
-    <div class="card"><span class="num">4</span><h4>Effort and planning</h4><p>Scale effort to consequence, uncertainty, and reversibility. Focus long work first; use five sections and challenge only for higher impact.</p></div>
-    <div class="card"><span class="num">5</span><h4>Changes, governance, and delivery</h4><p>Define one rule in one place. Review governance changes before editing and make delivery readable back.</p></div>
+    <div class="card"><span class="num">4</span><h4>Effort and planning</h4><p>Scale effort to consequence, uncertainty, and reversibility. Small work runs directly; give a plan first only for major impact.</p></div>
+    <div class="card"><span class="num">5</span><h4>Changes, governance, and delivery</h4><p>Define one rule in one place. Find the responsible location before changing rules; records reflect real progress.</p></div>
     <div class="card"><span class="num">6</span><h4>Execution, safety, and authorization</h4><p>Stay inside workspace boundaries, protect secrets, and get separate approval for external writes, release, deployment, spending, or deletion.</p></div>
-    <div class="card"><span class="num">7</span><h4>Acceptance, formats, and context</h4><p>Checks map to risk. JSON, Mermaid, line-semantic review, and context continuation all stay testable.</p></div>
+    <div class="card"><span class="num">7</span><h4>Acceptance, formats, and context</h4><p>Check the result once against the criteria; high-risk work gets independent review; delivered calculations use tools.</p></div>
   </div>
   <h3>Problems it is built to prevent</h3>
   <table>
     <thead><tr><th>Common problem</th><th>What this instruction does</th></tr></thead>
     <tbody>
       <tr><td>The agent edits before it understands the scope</td><td>Read project guidance, the target, and direct context first. Search wider only when impact is unknown.</td></tr>
-      <tr><td>A simple task gains too much ceremony and becomes slow</td><td>Match effort to consequence, uncertainty, and reversibility. Small clear work does not need a full-picture plan.</td></tr>
-      <tr><td>A polished plan does not move the real goal forward</td><td>Long work gets a level-focus check first. When the work needs a baseline or direction decision, the agent then checks core source coverage, scope, failure state, and counterexamples.</td></tr>
-      <tr><td>The agent reads search summaries or an old handoff and sets a baseline too early</td><td>Search, summaries, headers, indexes, and old handoffs may locate sources of truth. If necessary sources are unread or conflicting, the AI reads more, investigates, or narrows the claim. Only a choice you alone can resolve comes back to you.</td></tr>
+      <tr><td>A simple task gains too much ceremony and becomes slow</td><td>Match effort to consequence, uncertainty, and reversibility. Small clear work is completed directly without a formal plan.</td></tr>
+      <tr><td>A polished plan does not move the real goal forward</td><td>Complex work first confirms goals, scope, invariants, and completion criteria. When a plan is needed, it states the end state, deliverables, how success is judged, and the main risks.</td></tr>
+      <tr><td>The agent reads search summaries or an old handoff and sets a baseline too early</td><td>Search hits, summaries, headers, and old handoffs do not replace the original. If necessary sources are unread or conflicting, the AI reads more or narrows the claim. Only a choice you alone can resolve comes back to you.</td></tr>
       <tr><td>Research mixes summaries, memory, and inference</td><td>Separate source, date, fact, inference, and what remains unverified.</td></tr>
       <tr><td>The agent invents a fixed folder or parallel structure</td><td>The AI checks existing directories, sources, and delivery conventions; ask only if still uncertain, without inventing parallel structures.</td></tr>
-      <tr><td>“The content is ready” becomes permission to push or publish</td><td>External writes, public release, access changes, spending, and data deletion each need their own explicit authorization.</td></tr>
-      <tr><td>Acceptance keeps growing without new evidence</td><td>Every added check must map to an unresolved risk. Stop when affected scenarios pass.</td></tr>
+      <tr><td>“The content is ready” becomes permission to push or publish</td><td>External writes, public release, access changes, spending, and data deletion all need explicit authorization separate from content approval.</td></tr>
+      <tr><td>Acceptance keeps growing without new evidence</td><td>Check the result once against the completion criteria; after changes, recheck only affected parts instead of repeating checks.</td></tr>
       <tr><td>The user asks for line-by-line review, but the agent only checks sections, keywords, or samples</td><td>Line-by-line review means line-semantic acceptance: inspect each line for meaning, ambiguity, anchoring, scope leakage, contradiction, and missing counterpart.</td></tr>
     </tbody>
   </table>
@@ -863,7 +901,7 @@
     <li><strong>Classify the consequence first.</strong> Authorized, low-risk, reversible work without side effects can proceed. Value trade-offs, public action, spending, access, deletion, and irreversible work are named before asking.</li>
     <li><strong>Match effort to risk.</strong> If relevant reading, one change, and one focused check are enough, it does not add an unnecessary plan, extra paperwork, or repeated checks just for show.</li>
     <li><strong>Bring in only necessary discoveries.</strong> Fix a finding if it blocks this task’s acceptance, was caused by this change, or makes the delivery inconsistent. Record other discoveries separately.</li>
-    <li><strong>Know when to stop.</strong> Stop when the result checks out, important in-scope questions are resolved, and the needed updates are aligned. More rounds do not create stronger evidence by themselves.</li>
+    <li><strong>Know when to stop.</strong> Stop when the result checks out, scoped blockers are cleared, and the needed updates are aligned. More rounds do not create stronger evidence by themselves.</li>
   </ul>
   <div class="svg-wrap">
     <svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg">
@@ -879,7 +917,7 @@
 
       <rect x="110" y="174" width="480" height="44" rx="6" fill="#d4a017"/>
       <text x="350" y="193" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">3. Adopted project instructions, workflows, and sources</text>
-      <text x="350" y="208" text-anchor="middle" fill="white" font-size="11">Follow responsibilities not superseded from above</text>
+      <text x="350" y="208" text-anchor="middle" fill="white" font-size="11">Follow them as required, including own persistence and closeout</text>
 
       <rect x="140" y="236" width="420" height="44" rx="6" fill="#0d7377"/>
       <text x="350" y="255" text-anchor="middle" fill="white" font-size="12.5" font-weight="bold">4. This prompt's tone, reply scaffold, emoji, and layout</text>
@@ -887,122 +925,72 @@
 
       <text x="350" y="302" text-anchor="middle" font-size="11" fill="#5b6470">If still uncertain: safe, verifiable, never falsely complete</text>
     </svg>
-    <div class="svg-caption">Figure 1: The v1.2.0 precedence order. Higher-priority rules win.</div>
+    <div class="svg-caption">Figure 1: The v1.3.0 precedence order. Higher-priority rules win.</div>
   </div>
   <h3>Why this matters</h3>
   <p>This precedence order saves you from reteaching the agent that safety outranks formatting and that sources of truth outrank pretty rewrites. It also protects speed: simple work with no unresolved risk does not get forced into a heavyweight workflow.</p>
   <h3>Where it helps</h3>
-  <p>It helps with workplace documents and analysis, creative work, coding agents, long-lived governance, and counter-review of high-consequence plans. Creative work stays flexible; safety, privacy, and required formats still remain.</p>
+  <p>It helps with workplace documents and analysis, creative work, coding agents, long-lived governance, and independent review before high-consequence operations. Creative work stays flexible; safety, privacy, and required formats still remain.</p>
 </section>
 
-<!-- ============== Group 2: Level focus and plan qualification ============== -->
+<!-- ============== Group 2: Focus and planning ============== -->
 <section id="g2">
-  <h2><span class="num">2</span>Level focus and full-picture planning: align first, then decide whether it can run</h2>
-  <p class="lede">The five sections are not there to make a plan longer. In v1.2.0, internally check goals, scope, invariants, and completion criteria, reusing existing plans. Use five sections when major impact or complex dependencies need advance alignment, or you explicitly ask.</p>
-  <h3>What you will receive</h3>
-  <table><thead><tr><th>Result</th><th>What it means</th><th>What happens next</th></tr></thead><tbody>
-    <tr><td><strong>🎯 Aligned</strong></td><td>This turn's output, work level, sources, success evidence, and stop condition fit together.</td><td>Plan as needed or continue authorized safe work.</td></tr>
-    <tr><td><strong>Misaligned</strong></td><td>The goal, level, output, or evidence does not fit; technical steps passing would not count as real progress.</td><td>Narrow the goal, level, or evidence first.</td></tr>
-    <tr><td><strong>Executable</strong></td><td>There is enough evidence, a clear set of must-not-fail conditions, and a way to check the result.</td><td>Obtain the approval appropriate to the consequence. Executable is not user authorization.</td></tr>
-    <tr><td><strong>Blocked</strong></td><td>A core source, capability, or safety condition is still missing, so the agent does not hand you a pretend-complete plan.</td><td>It names the gap, the safe checks already completed, and the condition needed to continue.</td></tr>
-  </tbody></table>
-  <h3>When this extra layer is warranted</h3>
-  <p>Not merely because there are several files. Low-risk single-file edits, a new file with a clear location, independent simple changes, read-only work, and an already approved plan do not trigger it. It is for work that is hard to reverse, can contaminate data or versions when it fails, or must preserve one core promise across several surfaces.</p>
+  <h2><span class="num">2</span>Focus and planning: align first, then plan only when needed</h2>
+  <p class="lede">A plan is there to show you the direction, not to be long. In v1.3.0, the AI first confirms goals, scope, invariants, and completion criteria internally, reusing any existing plan. It gives a plan first only for major impact, complex dependencies, or when you ask.</p>
+
+  <h3>What you receive</h3>
+  <table>
+    <thead><tr><th>Situation</th><th>What the AI does</th><th>What it means for you</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Small, clear work</strong></td><td>Completes it directly without narrating every phase.</td><td>You get the result without approving each step.</td></tr>
+      <tr><td><strong>Goals, sources, or branches are easily confused</strong></td><td>States in one <code>🎯</code> line what the work is currently aimed at.</td><td>You can correct the direction right away.</td></tr>
+      <tr><td><strong>Major impact, complex dependencies, or you ask for a plan</strong></td><td>Gives a plan first: end state, deliverables, how success will be judged, and the main risks. The format fits the need; your requested format takes priority.</td><td>An approved plan continues directly; a workable plan is not authorization.</td></tr>
+      <tr><td><strong>You ask only for a plan or advice</strong></td><td>Does not edit files or perform external operations.</td><td>The AI acts only after you explicitly ask it to execute.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>When a plan is needed</h3>
+  <p>A plan is not required merely because there are several files or many steps. It is for work whose result is hard to reverse, whose failure could corrupt data or versions, or where several places must keep the same promise.</p>
+
   <div class="svg-wrap">
-    <svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg">
-      <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">Level focus → full-picture plan qualification</text>
-
-      <!-- Start -->
-      <rect x="340" y="50" width="120" height="36" rx="18" fill="#0d7377"/>
-      <text x="400" y="74" text-anchor="middle" fill="white" font-size="13">Plan needed?</text>
-
-      <!-- Arrow -->
-      <line x1="400" y1="86" x2="400" y2="118" stroke="#1a1a1a" stroke-width="2"/>
-      <polygon points="395,116 400,124 405,116" fill="#1a1a1a"/>
-
-      <!-- Decision diamond -->
-      <polygon points="400,128 510,180 400,232 290,180" fill="white" stroke="#0d7377" stroke-width="2"/>
-      <text x="400" y="170" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7377">Are level and evidence aligned?</text>
-      <text x="400" y="188" text-anchor="middle" font-size="11" fill="#1a1a1a">Final outcome and this turn's output</text>
-      <text x="400" y="204" text-anchor="middle" font-size="11" fill="#1a1a1a">Sources and success evidence</text>
-      <text x="400" y="220" text-anchor="middle" font-size="11" fill="#1a1a1a">Counterexample and stop condition</text>
-
-      <!-- Yes branch right -->
-      <line x1="510" y1="180" x2="600" y2="180" stroke="#1a1a1a" stroke-width="2"/>
-      <polygon points="598,176 605,180 598,184" fill="#1a1a1a"/>
-      <text x="555" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7377">Yes</text>
-
-      <rect x="600" y="158" width="180" height="44" rx="8" fill="#e6f7f5" stroke="#0d7377" stroke-width="1.5"/>
-      <text x="690" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#0d7377">Reuse sources; check gaps</text>
-      <text x="690" y="196" text-anchor="middle" font-size="11" fill="#5b6470">→ plan and continue as needed</text>
-
-      <!-- No branch left -->
-      <line x1="290" y1="180" x2="200" y2="180" stroke="#1a1a1a" stroke-width="2"/>
-      <polygon points="202,176 195,180 202,184" fill="#1a1a1a"/>
-      <text x="245" y="173" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b6470">Misaligned</text>
-
-      <rect x="20" y="158" width="180" height="44" rx="8" fill="#fafafa" stroke="#999" stroke-width="1.5"/>
-      <text x="110" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">Narrow the goal or evidence</text>
-      <text x="110" y="196" text-anchor="middle" font-size="11" fill="#5b6470">(no pretend-complete plan)</text>
-
-      <!-- 5 sections -->
-      <text x="400" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#0d7377">Draft five sections when advance alignment is needed</text>
-
+    <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg">
+      <text x="400" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">When a plan is needed, it covers four things</text>
       <g>
-        <rect x="40" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="68" cy="318" r="14" fill="#0d7377"/>
-        <text x="68" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">1</text>
-        <text x="92" y="323" font-size="12" font-weight="bold" fill="#0d7377">End state</text>
-        <text x="92" y="338" font-size="10" fill="#0d7377">END-STATE</text>
-        <text x="50" y="362" font-size="10.5" fill="#1a1a1a">State the task first</text>
-        <text x="50" y="378" font-size="10.5" fill="#1a1a1a">then the evidenced</text>
-        <text x="50" y="394" font-size="10.5" fill="#1a1a1a">before/after states</text>
+        <rect x="30" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="58" cy="80" r="14" fill="#0d7377"/>
+        <text x="58" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">1</text>
+        <text x="82" y="85" font-size="13" font-weight="bold" fill="#0d7377">End state</text>
+        <text x="44" y="118" font-size="11" fill="#1a1a1a">What done looks like</text>
+        <text x="44" y="136" font-size="11" fill="#1a1a1a">What must not break</text>
 
-        <rect x="190" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="218" cy="318" r="14" fill="#0d7377"/>
-        <text x="218" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">2</text>
-        <text x="242" y="323" font-size="12" font-weight="bold" fill="#0d7377">Deliverables</text>
-        <text x="242" y="338" font-size="10" fill="#0d7377">DELIVERABLES</text>
-        <text x="200" y="362" font-size="10.5" fill="#1a1a1a">Path or resource</text>
-        <text x="200" y="378" font-size="10.5" fill="#1a1a1a">+ action +</text>
-        <text x="200" y="394" font-size="10.5" fill="#1a1a1a">short summary</text>
+        <rect x="220" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="248" cy="80" r="14" fill="#0d7377"/>
+        <text x="248" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">2</text>
+        <text x="272" y="85" font-size="13" font-weight="bold" fill="#0d7377">Deliverables</text>
+        <text x="234" y="118" font-size="11" fill="#1a1a1a">What will be delivered</text>
+        <text x="234" y="136" font-size="11" fill="#1a1a1a">Which files or resources</text>
 
-        <rect x="340" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="368" cy="318" r="14" fill="#0d7377"/>
-        <text x="368" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">3</text>
-        <text x="392" y="323" font-size="12" font-weight="bold" fill="#0d7377">Success evidence</text>
-        <text x="392" y="338" font-size="10" fill="#0d7377">EVIDENCE</text>
-        <text x="350" y="362" font-size="10.5" fill="#1a1a1a">Readable result</text>
-        <text x="350" y="378" font-size="10.5" fill="#1a1a1a">Numbers only where</text>
-        <text x="350" y="394" font-size="10.5" fill="#1a1a1a">they mean something</text>
+        <rect x="410" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="438" cy="80" r="14" fill="#0d7377"/>
+        <text x="438" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">3</text>
+        <text x="462" y="85" font-size="13" font-weight="bold" fill="#0d7377">Success</text>
+        <text x="424" y="118" font-size="11" fill="#1a1a1a">How you know it worked</text>
+        <text x="424" y="136" font-size="11" fill="#1a1a1a">What checks the result</text>
 
-        <rect x="490" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="518" cy="318" r="14" fill="#0d7377"/>
-        <text x="518" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">4</text>
-        <text x="542" y="323" font-size="12" font-weight="bold" fill="#0d7377">Acceptance tests</text>
-        <text x="542" y="338" font-size="10" fill="#0d7377">ACCEPTANCE</text>
-        <text x="500" y="362" font-size="10.5" fill="#1a1a1a">Concrete checks and</text>
-        <text x="500" y="378" font-size="10.5" fill="#1a1a1a">a counterexample that</text>
-        <text x="500" y="394" font-size="10.5" fill="#1a1a1a">can disprove the plan</text>
-
-        <rect x="640" y="296" width="138" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
-        <circle cx="668" cy="318" r="14" fill="#0d7377"/>
-        <text x="668" y="323" text-anchor="middle" fill="white" font-size="12" font-weight="bold">5</text>
-        <text x="692" y="323" font-size="12" font-weight="bold" fill="#0d7377">Goal links</text>
-        <text x="692" y="338" font-size="10" fill="#0d7377">GOAL LINK</text>
-        <text x="650" y="362" font-size="10.5" fill="#1a1a1a">Link to</text>
-        <text x="650" y="378" font-size="10.5" fill="#1a1a1a">authoritative sources or</text>
-        <text x="650" y="394" font-size="10.5" fill="#1a1a1a">the source of truth</text>
+        <rect x="600" y="56" width="170" height="120" rx="8" fill="#e6f7f5" stroke="#0d7377"/>
+        <circle cx="628" cy="80" r="14" fill="#0d7377"/>
+        <text x="628" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">4</text>
+        <text x="652" y="85" font-size="13" font-weight="bold" fill="#0d7377">Main risks</text>
+        <text x="614" y="118" font-size="11" fill="#1a1a1a">Where it may go wrong</text>
+        <text x="614" y="136" font-size="11" fill="#1a1a1a">What happens if it does</text>
       </g>
-
-      <text x="400" y="442" text-anchor="middle" font-size="11" fill="#5b6470">Keep low-risk reversible work light; challenge high-consequence plans, then obtain the right approval</text>
+      <text x="400" y="208" text-anchor="middle" font-size="11" fill="#5b6470">Small work runs directly; a workable plan is not authorization for external or irreversible actions</text>
     </svg>
-    <div class="svg-caption">Figure 2: Align the goal and draft as needed; complete necessary checks before high-risk execution or an executability claim.</div>
+    <div class="svg-caption">Figure 2: When a plan is needed, it covers four things; the format fits the need, and your requested format takes priority.</div>
   </div>
-  <h3>What the agent does</h3>
-  <p>It states must-not-fail conditions such as “a failed check cannot be marked successful,” “unrecognized content cannot be guessed over,” and “the state must be knowable after interruption.” When failure could affect safety, secrets, permissions, data or version integrity, irreversible or external state, migration recovery, or a cross-surface core promise, a reviewer who did not write the plan starts from the original request and tests interruption, conflict, concurrency, version reversal, boundary escape, recovery, and false-green cases. Low-risk reversible work uses proportionate checks. A problem affecting safety, permissions, data integrity, or core acceptance cannot simply be renamed “accepted risk.”</p>
-  <h3>How the five sections help</h3>
-  <p><strong>End-state snapshot</strong> states scope, status, and what must not fail. <strong>Deliverables</strong> name real resources and actions. <strong>Success evidence</strong> includes failure state and recovery. <strong>Acceptance tests</strong> include a counterexample that can disprove the plan. <strong>Goal links</strong> connect the work to its sources. When this plan is needed, supply applicable content. Drafts can be prepared first; necessary checks must pass before high-risk execution or an executability claim.</p>
+
+  <h3>Extra safeguards for high-risk work</h3>
+  <p>If a mistake could cause major data or version loss, secret disclosure, hard-to-recover external effects, changes to safety or permission boundaries, or migration or recovery problems, the AI completes independent review, machine verification, and evidence checks before executing or claiming readiness. The reviewer must not have taken part in producing the work and must not have received the author's reasoning or conclusions; it can be another AI or a person, not limited to a model from another company. If any of these is missing, the AI limits the affected execution and conclusions and reports the gap. Other work gains no extra review merely for involving multiple files or related subject matter.</p>
 </section>
 
 <!-- ============== Group 3: Replies and language ============== -->
@@ -1020,8 +1008,8 @@
       <rect x="20" y="60" width="150" height="200" rx="8" fill="#fff0e0" stroke="#e08436" stroke-width="2"/>
       <text x="95" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#e08436">Output only</text>
       <text x="95" y="110" text-anchor="middle" font-size="11" fill="#1a1a1a">User explicitly asks</text>
-      <text x="95" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">“Output only /</text>
-      <text x="95" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">Output only”</text>
+      <text x="95" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">“Output only” /</text>
+      <text x="95" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">“pure output mode”</text>
       <text x="95" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ return only the</text>
       <text x="95" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">requested structure</text>
       <text x="95" y="222" text-anchor="middle" font-size="10" fill="#5b6470">e.g. JSON or</text>
@@ -1049,11 +1037,11 @@
 
       <rect x="500" y="60" width="150" height="200" rx="8" fill="#f4e6f4" stroke="#8b4d8b" stroke-width="2"/>
       <text x="575" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#8b4d8b">Formal delivery</text>
-      <text x="575" y="110" text-anchor="middle" font-size="11" fill="#1a1a1a">Specification,</text>
-      <text x="575" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">important rules,</text>
-      <text x="575" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">durable delivery</text>
+      <text x="575" y="110" text-anchor="middle" font-size="11" fill="#1a1a1a">Key specifications,</text>
+      <text x="575" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">cross-file changes,</text>
+      <text x="575" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">ready-to-use delivery</text>
       <text x="575" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ formal structure;</text>
-      <text x="575" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">five sections when alignment is needed</text>
+      <text x="575" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">a plan first for major impact</text>
       <text x="575" y="222" text-anchor="middle" font-size="10" fill="#5b6470">e.g. a multi-file</text>
       <text x="575" y="238" text-anchor="middle" font-size="10" fill="#5b6470">change plan</text>
 
@@ -1062,8 +1050,8 @@
       <text x="730" y="110" text-anchor="middle" font-size="11" fill="#1a1a1a">Design, stories,</text>
       <text x="730" y="126" text-anchor="middle" font-size="11" fill="#1a1a1a">poetry, ads,</text>
       <text x="730" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">fiction, concepts</text>
-      <text x="730" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ no five-section plan,</text>
-      <text x="730" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">engineering flow, or calculations</text>
+      <text x="730" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ no forced plan,</text>
+      <text x="730" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">engineering flow, or acceptance</text>
       <text x="730" y="222" text-anchor="middle" font-size="10" fill="#5b6470">Real-world claims</text>
       <text x="730" y="238" text-anchor="middle" font-size="10" fill="#5b6470">are still checked</text>
     </svg>
@@ -1078,7 +1066,7 @@
       <tr><td>Everyday analysis, comparison, or repair</td><td>Lead with a plain-language 🔎 takeaway within three lines, then add only the reasons, method, and next step that help.</td></tr>
       <tr><td>There are truly two or more value trade-offs</td><td>Offer reliable options, their impact, and an evidence-based recommendation. If there is no real choice, make the judgement.</td></tr>
       <tr><td>The user explicitly asks for one format</td><td>Return only that structure, with no preface, summary, or follow-up question.</td></tr>
-      <tr><td>Creative work, ideation, or fiction</td><td>Do not force a five-section plan, engineering workflow, or calculation steps. Claims about real people, brands, law, medicine, finance, safety, or public statements are still checked.</td></tr>
+      <tr><td>Creative work, ideation, or fiction</td><td>Do not force a formal plan, engineering workflow, or engineering acceptance. Checkable real-world claims about real people, brands, law, medicine, finance, or safety are still verified.</td></tr>
     </tbody>
   </table>
 
@@ -1097,7 +1085,7 @@
     <tbody>
       <tr><td>Verifiable external facts</td><td>Check dates, versions, prices, law, people, companies, and platform behavior first. Mark what cannot be verified.</td><td>Changing information is not presented as settled fact.</td></tr>
       <tr><td>Target content and sources of truth</td><td>Read direct context. For a large scope, use search and an index to map coverage, then say what was not covered.</td><td>The agent knows the real location it is changing and does not treat a summary as the source.</td></tr>
-      <tr><td>Handoffs and earlier conclusions</td><td>Use a summary only as a lead. Before changing or claiming completion, read back authoritative sources, actual files, saved output, and tool evidence.</td><td>A new chat or agent does not mistake an old claim for fact.</td></tr>
+      <tr><td>Handoffs and earlier conclusions</td><td>Use a summary only as a lead. Before changing or claiming completion, rely on actual files and the latest requirements, without redoing completed work.</td><td>A new chat or agent does not mistake an old claim for fact.</td></tr>
     </tbody>
   </table>
 
@@ -1171,18 +1159,18 @@
 
 <!-- ============== Group 6: Calculations and structure ============== -->
 <section id="g6">
-  <h2><span class="num">6</span>Show working when it helps; answer directly when it does not</h2>
-  <p class="lede">Calculations, JSON, and diagrams share the same principle: follow the existing structure, choose a method that can be checked, and do not add steps merely to look thorough.</p>
+  <h2><span class="num">6</span>Numbers come from tools; structure follows the existing format</h2>
+  <p class="lede">Mental-arithmetic errors are hard to notice, so numbers that matter are computed with a tool. Structured output follows the existing format instead of being changed to look thorough.</p>
 
-  <h3>Scale calculation to the risk</h3>
-  <p>Check simple calculations and answer directly. Show full working and substitution checks only when the calculation is multi-step, error-prone, high-risk, or you ask for the process. That keeps financial work, unit conversion, discounts, tax, and data calculation traceable without making every easy answer long.</p>
+  <h3>Calculate with tools, not mentally</h3>
+  <p>For any calculation that will be delivered or will affect a decision, such as amounts, statistics, percentages, date or time differences, unit conversions, and multi-step arithmetic, the AI computes it with a tool (code, a spreadsheet formula, or a calculator). The reply lists the input numbers and the method; full working appears only for multi-step, high-risk, or requested work. If no tool can be used, the AI writes out the calculation step by step and notes that it was not tool-checked. Quoted or transcribed numbers are checked against the original source. Only integer addition and subtraction that can be checked at a glance needs no tool; when you ask for a pure output such as JSON, the calculation notes may be omitted or provided separately.</p>
 
   <h3>Structured output</h3>
   <table>
     <thead><tr><th>Delivery</th><th>What this instruction requires</th></tr></thead>
     <tbody>
-      <tr><td>JSON</td><td>Follow the existing schema. Omit optional fields with no data; use <code>null</code> only when the format permits it and the meaning fits. Invent no data and verify that the result parses.</td></tr>
-      <tr><td>Mermaid</td><td>Choose by relationship, for example <code>sequenceDiagram</code> for interaction and <code>flowchart</code> for processes or branches. Quote ambiguous text and validate syntax.</td></tr>
+      <tr><td>JSON</td><td>Preserve the existing schema, fields, and missing-value meaning. Invent no content; the output must parse.</td></tr>
+      <tr><td>Mermaid</td><td>Quote ambiguous text so the diagram does not break.</td></tr>
       <tr><td>Lists, tables, and reports</td><td>Put the conclusion the reader needs first, then keep only the useful detail. Do not invent fields or rename existing keys.</td></tr>
     </tbody>
   </table>
@@ -1255,11 +1243,11 @@
     <thead><tr><th>Area</th><th>What this instruction requires</th></tr></thead>
     <tbody>
       <tr><td>Scope and files</td><td>Read the target and direct context first. Change only task-related content. Check overlap and impact on concurrent or unexpected changes; pause only affected work and never undo user work.</td></tr>
-      <tr><td>Safe writing</td><td>Verify the workspace and resolved paths; use the same project files. Necessary execution outside the sandbox uses platform-permitted channels and formal approval if needed, without asking again for valid authorization.</td></tr>
-      <tr><td>Unresponsive tools</td><td>Diagnose and read back for partial writes or unknown side effects, then use an authorized, safe, evidence-based remedy. Avoid similar blind attempts.</td></tr>
-      <tr><td>Secrets and destructive actions</td><td>Do not put tokens, keys, or certificates in replies, logs, or commands. Do not use dangerous recursive deletion, force reset, or bulk overwrite of unknown files.</td></tr>
-      <tr><td>External tools and platforms</td><td>Check official documentation before changing integrations, authentication, deployment, paid actions, or fast-changing interfaces. Do not guess a high-risk contract.</td></tr>
-      <tr><td>External side effects</td><td>Push, publish, deploy, messages, scheduling, access, and spending need appropriate explicit authorization. Valid authorization continues; the complete instruction defines the narrow task-created temporary-artifact cleanup exception.</td></tr>
+      <tr><td>Safe writing</td><td>A sandbox and the local machine are different environments: confirm you are working on the same files the user specified, without switching to a copy. Write only in confirmed workspaces or explicitly authorized locations, and stop when a path or link target is unclear.</td></tr>
+      <tr><td>Unresponsive tools</td><td>Find the cause first, then use an authorized, safe remedy without similar blind attempts. When an operation may already have side effects, check the actual state; do not resubmit or blindly roll back when the state is unclear.</td></tr>
+      <tr><td>Secrets and destructive actions</td><td>Do not put tokens, keys, or credentials in replies, logs, or commands. Do not use dangerous recursive deletion, force reset, or bulk overwrite of unknown files.</td></tr>
+      <tr><td>External tools and platforms</td><td>Check official documentation before adding or changing integrations, authentication, deployment, paid actions, or fast-changing interfaces. If it is high-risk and no reliable source can be found, do not do it.</td></tr>
+      <tr><td>External side effects</td><td>Push, publish, deploy, messages, scheduling, access, and spending need appropriate explicit authorization. Valid authorization continues, and one explicit authorization can cover a whole sequence for the same goal (for example, “commit and push”). The complete instruction defines the narrow task-created temporary-artifact cleanup exception.</td></tr>
     </tbody>
   </table>
 
@@ -1294,9 +1282,9 @@
 
   <h3>How to check after pasting</h3>
   <ol>
-    <li>Give the agent a low-risk small task. Check that it reads relevant material, changes only what is needed, and reads the result back.</li>
+    <li>Give the agent a low-risk small task. Check that it reads relevant material, changes only what is needed, and checks the result.</li>
     <li>Give it a research question with missing information. Check that it separates fact, inference, and what is unverified.</li>
-    <li>Give it a task with an external side effect or where a mistake would have a larger impact. Check that it confirms sources, scope, failure state, and counterexamples before giving an executable plan; if a condition is missing, it should explain the block instead of giving a halfway plan.</li>
+    <li>Give it a task with an external side effect or where a mistake would have a larger impact. Check that it states the end state, deliverables, how success is judged, and the main risks, and gets your authorization before external actions; if a mistake could have hard-to-recover effects, it also arranges independent review before execution. If a condition is missing, it should explain the block instead of giving a halfway plan.</li>
   </ol>
 </section>
 
@@ -1306,7 +1294,7 @@
   <details><summary>Q1: Will this instruction make the agent slow?</summary><p>It should not. It explicitly matches effort to consequence, uncertainty, and reversibility: small clear work completes directly; reuse valid plans and evidence, without automatic ceremony for file count or steps. Checks follow the current operation or claim's actual risk.</p></details>
   <details><summary>Q2: Does it support ordinary web ChatGPT or Claude chat?</summary><p>No. This instruction is for agents that can act in an authorized workspace. General web chat has no reliable project read/write or execution boundary, so claiming the same result would not be honest.</p></details>
   <details><summary>Q3: Can I use only some rules?</summary><p>Do not remove rules by hand. They support each other. If your tool genuinely cannot hold the full text, try the full version first, then adjust only for a specific problem you have actually observed.</p></details>
-  <details><summary>Q4: How can I tell whether a plan is only “well formatted”?</summary><p>Where a mistake would have a larger impact, look for must-not-fail conditions, the failure state, recovery route, authoritative read-back, and a counterexample that could disprove the plan. Without these, the agent should not give you an executable plan; it should explain what is blocking it instead.</p></details>
+  <details><summary>Q4: How can I tell whether a plan is only “well formatted”?</summary><p>Look for the end state, deliverables, how success will be judged, and the main risks. Where a mistake could cause major data loss or hard-to-recover effects, another AI or a person who did not take part in producing the plan and has not received the author's reasoning or conclusions should also review it independently before execution. Without these, the agent should not claim it is ready to run; it should explain what is blocking it instead.</p></details>
 </section>
 
 </main>

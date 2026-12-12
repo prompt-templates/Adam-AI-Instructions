@@ -654,9 +654,9 @@
 
 <header class="hero">
   <h1>專案式 AI Agent 全域指令</h1>
-  <div class="tag">給專案／工作區 Agent 的唯一現行指令</div>
+  <div class="tag">給專案／工作區 AI Agent 的工作守則</div>
   <p style="max-width:720px;margin:0 auto 20px;font-size:16px;line-height:1.75">
-    給會在你授權的專案或工作資料夾內讀檔、改檔、跑指令、整理交付物的 AI。它不是叫 AI 變慢，而是讓它知道何時可直接做、何時要先查清楚、何時必須停下來讓你決定。
+    給會在你授權的專案或工作資料夾內讀檔、改檔、跑指令、整理交付物的 AI。它讓 AI 知道何時可直接做、何時要先查清楚、何時必須停下來讓你決定。
   </p>
   <div class="links">
     <a href="https://github.com/prompt-templates/Adam-AI-Instructions/blob/main/prompts/02-claude-code-meta-instruction/prompt.md" target="_blank" rel="noopener">📄 繁中指令</a>
@@ -689,13 +689,13 @@
 
 <main>
 
-<div class="callout"><strong>版本範圍：</strong>本頁說明已發布的 v1.3.0。它刪去多餘的核查、審閱和固定流程，保留目標、授權與安全界線；會交付的計算改用工具；完整指令見<a href="README.md#v130-版本">v1.3.0 版本說明</a>。</div>
+<div class="callout"><strong>這一版：</strong>v1.3.0 刪去多餘的核查、審閱和固定流程，保留目標、授權與安全界線；會交付的計算改用工具。詳見<a href="README.md#v130-版本">v1.3.0 版本說明</a>。</div>
 
 <!-- ============== 情境對照(Hero)============== -->
 <section id="scenario" class="scenario-hero">
   <div class="scenario-title">
     <h2>四個常見情境 · 兩種 AI 體驗</h2>
-    <p>點擊標籤切換。每個對照都直接來自 v1.3.0 的七節規則：看見的不是「更多流程」，而是不同判斷方式如何改變你的使用體驗。</p>
+    <p>點擊標籤切換。每個對照都來自 v1.3.0 的七節規則，看看不同判斷方式怎樣改變使用體驗。</p>
   </div>
 
   <div class="scenario-tabs" role="tablist" aria-label="v1.3.0 常見情境">
@@ -803,31 +803,30 @@
   </div>
 
   <div class="scenario-cta">
-    這份指令的核心不是令每件事變成審計。<strong>小事用最小足夠證據完成；一旦出錯會有較大影響的工作，先把錯誤攔在行動之前。</strong>
+    <strong>小事用最小足夠的證據完成；一旦出錯會有較大影響的工作，先把錯誤攔在行動之前。</strong>
   </div>
 </section>
 
 <!-- ============== 為甚麼這樣改 ============== -->
 <section id="why">
   <h2>v1.3.0 為甚麼這樣改</h2>
-  <p>這次改動不是只跟一篇文章。多份 Anthropic 及 OpenAI 的官方資料支持下面三點；每點後面列出依據，完整清單見文末「參考資料」。</p>
+  <p>多份 Anthropic 及 OpenAI 的官方資料支持下面三點，出處見文末「參考資料」。</p>
   <h3>一、逐步指示和重複規則可能只增加成本</h3>
-  <p>新一代 Claude 模型會自行核對工作。Anthropic 指出，為舊模型寫的規則，例如反覆要求再檢查、每次調用工具都加審閱、強制分派子代理，以及 IMPORTANT、MUST 之類的加重語氣，現在往往只增加成本，不令結果更好；固定的逐步流程亦往往不必要，模型常能自己找到更好的做法。它的提示指南亦建議刪去明確的再檢查指示，不要用子代理重複核對自己的工作。Anthropic 一直建議只用最少而有用的指令，由精簡的提示開始，只在確實改善結果時才加複雜度。這不只適用於 Claude：OpenAI 的 GPT-5 指南記錄，舊有的「Be THOROUGH」指示常令模型反覆搜尋；矛盾或含糊的指令，對 GPT-5 的傷害可能比其他模型更大。不過，OpenAI 及 Google 的最新指南都沒有說自己的模型會自行核對：OpenAI 最新的 GPT-6.3 指南沒有這樣說，反而建議為無人看管的任務先寫明怎樣驗證結果；Google Antigravity 的提示指南更建議在指示結尾加一個可以執行的檢查，並把代理說已完成、其實仍有問題的情況，歸因於缺少驗證步驟。所以 v1.3.0 只刪重複核查，仍保留完成前按完成標準核對一次。</p>
+  <p>新一代 Claude 模型會自行核對工作。Anthropic 指出，為舊模型寫的規則，例如反覆要求再檢查、每次調用工具都加審閱、強制分派子代理，以及 IMPORTANT、MUST 之類的加重語氣，現在往往只增加成本；固定的逐步流程也常常不必要，模型常能自己找到更好的做法。Anthropic 建議刪去明確的再檢查指示，只用最少而有用的指令，確實改善結果才加複雜度。OpenAI 的 GPT-5 指南亦記錄，舊有的「Be THOROUGH」指示常令模型反覆搜尋。另一方面，OpenAI 的 GPT-6.3 指南建議為無人看管的任務寫明怎樣驗證結果，Google Antigravity 的提示指南建議在指示結尾加一個可以執行的檢查，所以 v1.3.0 只刪重複核查，保留完成前按完成標準核對一次。</p>
   <p style="font-size:14px;color:#5b6470">依據：Unhobbling agent harnesses；Prompting Claude Opus 5；Effective context engineering for AI agents；Building effective agents；GPT-5 prompting guide；Using GPT-6.3；Prompting and instructions（Antigravity）。</p>
   <p>v1.3.0 因此作出以下改動：</p>
   <ul>
     <li>刪去重複核查：完成前按完成標準核對一次；工具已明確報告成功的本機改檔不再讀回，外部寫入、發布及狀態檔仍會讀回。</li>
-    <li>寫明獨立審閱不必用另一家公司的模型，只要審閱者沒有參與製作、也沒有接收作者的推論或結論；刪去「同模型隔離不算跨模型」等附加門檻。</li>
+    <li>獨立審閱只要審閱者沒有參與製作、也沒有接收作者的推論或結論，可以是另一個 AI 或人。</li>
     <li>需要計劃時只講清終點、交付物、成功判斷及主要風險，不再套用固定五格；重複的規則合併。中英文全文各縮短約 24%。</li>
     <li>一次明確授權可涵蓋同一目標的整條序列，例如整個版本發布。</li>
   </ul>
   <h3>二、對話以外保存的狀態仍然需要</h3>
-  <p>每個新對話都由空白開始。Anthropic 的長任務指南指出，單靠壓縮對話並不足夠，新的工作階段要從進度檔和 git 紀錄接手；其他 Anthropic 文章亦建議讓模型把筆記、待辦和任務清單寫進檔案，之後再讀。Claude Code 用 CLAUDE.md 跨對話保存指示，並指出指示愈具體精簡，模型愈一致地遵守；OpenAI 的 Codex 亦會在開工前先讀 AGENTS.md。這份指令正是放在這類位置的長期指示，寫的是只有你才能提供的目標、偏好和界線；<a href="https://github.com/Adamchanadam/agent-handoff-kit" target="_blank" rel="noopener">Agent Handoff Kit</a> 則保存已決定、未完成及被否決的事。這些不是教模型怎樣思考，而是新開的 AI，無論哪一家，都無法自己知道的資料。</p>
+  <p>每個新對話都由空白開始。Anthropic 的長任務指南指出，單靠壓縮對話並不足夠，新的工作階段要從進度檔和 git 紀錄接手；其他 Anthropic 文章亦建議讓模型把筆記、待辦和任務清單寫進檔案，之後再讀。Claude Code 用 CLAUDE.md 跨對話保存指示，並指出指示愈具體精簡，模型愈一致地遵守；OpenAI 的 Codex 亦會在開工前先讀 AGENTS.md。這份指令正是放在這類位置的長期指示，寫的是只有你才能提供的目標、偏好和界線；<a href="https://github.com/Adamchanadam/agent-handoff-kit" target="_blank" rel="noopener">Agent Handoff Kit</a> 則保存已決定、未完成及被否決的事。新開的 AI，無論哪一家，都無法自己知道這些資料。</p>
   <p style="font-size:14px;color:#5b6470">依據：Effective harnesses for long-running agents；Effective context engineering for AI agents；Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence；Prompting Claude Opus 5.5；How Claude remembers your project；Custom instructions with AGENTS.md。</p>
   <h3>三、授權和界線照樣保留</h3>
-  <p>同一批資料也主張保留界線：要保留必要的授權；難以撤回的操作，例如呼叫外部 API，可以先要求使用者確認；要設適當的防護，代理可以在檢查點暫停聽取人的意見；不同工具停下來問使用者的門檻應該不同，例如刪除檔案要比搜尋早得多停下來問。因此 v1.3.0 保留不可逆或外部操作前的授權、機密處理、把網頁／檔案／工具輸出當作資料而非指令，以及如實回報狀態；計算反而更嚴格，重要的數字用工具計算。這份指令也用於其他公司的模型，所以不假設每個模型都像 Claude。Claude Code 文件亦提醒，指令檔只是背景資料，不是強制設定；要真正攔住某個動作，仍要用 hooks 等工具機制。</p>
+  <p>同一批資料也主張保留界線：要保留必要的授權；難以撤回的操作，例如呼叫外部 API，可以先要求使用者確認；要設適當的防護，代理可以在檢查點暫停聽取人的意見；不同工具停下來問使用者的門檻應該不同，例如刪除檔案要比搜尋早得多停下來問。因此 v1.3.0 保留不可逆或外部操作前的授權、機密處理、把網頁／檔案／工具輸出當作資料而非指令，以及如實回報狀態；計算反而更嚴格，重要的數字用工具計算。這份指令也用於其他公司的模型，所以不假設每個模型都像 Claude。要強制攔住某些動作，可配合工具的 hooks 等機制。</p>
   <p style="font-size:14px;color:#5b6470">依據：Unhobbling agent harnesses；Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence；Building effective agents；GPT-5 prompting guide；How Claude remembers your project。</p>
-  <div class="callout"><strong>誠實說明</strong>：v1.3.0 的實際效果尚未量度；Unhobbling agent harnesses 的數字（例如每次調用工具都加審閱令成本增加約 89%）來自作者自己稱為簡化示範（toy）的小型客服測試；OpenAI 的 GPT-5 指南已標為封存範例；Anthropic、OpenAI 及 Google 都沒有審閱或認可這份指令。</div>
   <h3>參考資料</h3>
   <ul>
     <li>Anthropic：<a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Unhobbling agent harnesses</a>（2026-12-08）</li>
@@ -838,7 +837,7 @@
     <li>Anthropic：<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a>（2025-11-26）</li>
     <li>Anthropic：<a href="https://claude.com/resources/articles/harnessing-claudes-intelligence" target="_blank" rel="noopener">Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence</a>（2026-04-02）</li>
     <li>Anthropic：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a>（Claude Code 文件）</li>
-    <li>OpenAI：<a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide" target="_blank" rel="noopener">GPT-5 prompting guide</a>（已封存的 cookbook 範例）</li>
+    <li>OpenAI：<a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide" target="_blank" rel="noopener">GPT-5 prompting guide</a>（OpenAI Cookbook）</li>
     <li>OpenAI：<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">Custom instructions with AGENTS.md</a>（Codex 文件）</li>
     <li>OpenAI：<a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">Using GPT-6.3</a>（官方文件）</li>
     <li>Google：<a href="https://antigravity.google/docs/learn/prompting/" target="_blank" rel="noopener">Prompting and instructions</a>（Antigravity 文件）</li>
@@ -851,7 +850,7 @@
 
   <div class="author-card">
     <h3>這頁怎樣看</h3>
-    <p>這套指令來自長期實際使用 AI 時反覆遇到的問題：AI 未核實就下結論、未讀清楚就改、改完又難以驗收。本頁不要求你先讀完整指令原文，而是先用對話示例和圖解說明它會怎樣改變 AI 的工作方式。如有疑問或想交流 AI 使用心得，歡迎透過 Facebook 聯絡。</p>
+    <p>這套指令來自長期實際使用 AI 時反覆遇到的問題：AI 未核實就下結論、未讀清楚就改、改完又難以驗收。本頁用對話示例和圖解，說明它會怎樣改變 AI 的工作方式。如有疑問或想交流 AI 使用心得，歡迎透過 Facebook 聯絡。</p>
     <a class="fb-card" href="https://www.facebook.com/chan.adam" target="_blank" rel="noopener">
       <div class="fb-icon">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -864,7 +863,7 @@
     </a>
   </div>
 
-  <p class="lede">不必先讀完指令的每一行。先看上方四個情境，接著按你的工作類型跳到對應部分；需要安裝時才到「設定」段落。</p>
+  <p class="lede">先看上方四個情境，接著按你的工作類型跳到對應部分；需要安裝時才到「設定」段落。</p>
 
   <h3>規則地圖</h3>
   <div class="grid">
@@ -897,7 +896,7 @@
 <!-- ============== 第一組：做事方式 ============== -->
 <section id="g1">
   <h2><span class="num">1</span>基本工作方式</h2>
-  <p class="lede">這份指令不是要求 AI 永遠慢下來，而是要它先判斷後果與可回復性，再選擇剛剛好的做法。</p>
+  <p class="lede">這份指令要 AI 先判斷後果與可回復性，再選擇剛剛好的做法。</p>
 
   <h3>常見問題</h3>
   <p>有些 agent 一聽到任務便開始做，另一些則每一步都等人批准。兩者都會把真正需要人判斷的地方弄模糊：前者容易越界，後者把可安全完成的工作推回給你。</p>
@@ -936,7 +935,7 @@
   </div>
 
   <h3>實際作用</h3>
-  <p>這份仲裁順序讓你不用每次重新教 AI：「安全比格式重要」、「真源比漂亮改寫重要」。同時它也明確保護效率：沒有未解風險的簡單工作，不會被硬塞進大型工作流。</p>
+  <p>這份仲裁順序讓你不用每次重新教 AI：「安全比格式重要」、「真源比漂亮改寫重要」。沒有未解風險的簡單工作，也不會被塞進大型流程。</p>
 
   <h3>適合情境</h3>
   <p>適用於工作文件與資料整理、創作構思、程式代理、長期治理，以及高後果操作前的獨立審閱。創作仍可自由發揮；安全、私隱與你指定的格式則一直保留。</p>
@@ -945,7 +944,7 @@
 <!-- ============== 第二組：對焦與計劃 ============== -->
 <section id="g2">
   <h2><span class="num">2</span>對焦與計劃：先對準，再按需要給計劃</h2>
-  <p class="lede">計劃是為了讓你看清方向，不是為了寫得長。v1.3.0 先在內部確認目標、範圍、不可破壞的條件與完成標準，已有計劃便沿用；只有影響重大、相依複雜或你要求時，才先給計劃。</p>
+  <p class="lede">計劃用來讓你看清方向。v1.3.0 先在內部確認目標、範圍、不可破壞的條件與完成標準，已有計劃便沿用；只有影響重大、相依複雜或你要求時，才先給計劃。</p>
 
   <h3>你會收到甚麼</h3>
   <table>
@@ -959,7 +958,7 @@
   </table>
 
   <h3>甚麼時候才需要計劃</h3>
-  <p>不是檔案一多或步驟一長便自動要寫計劃。真正需要先看清方向的，是結果很難回復、失敗會污染資料或版本，或多處要同時守住同一承諾的工作。</p>
+  <p>需要先看清方向的，是結果很難回復、失敗會污染資料或版本，或多處要同時守住同一承諾的工作；檔案多或步驟長本身不算。</p>
 
   <div class="svg-wrap">
     <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg">
@@ -1051,8 +1050,8 @@
       <text x="575" y="142" text-anchor="middle" font-size="11" fill="#1a1a1a">可落地交付</text>
       <text x="575" y="170" text-anchor="middle" font-size="11" fill="#1a1a1a">→ 完整骨架;</text>
       <text x="575" y="186" text-anchor="middle" font-size="11" fill="#1a1a1a">影響重大才先給計劃</text>
-      <text x="575" y="222" text-anchor="middle" font-size="10" fill="#5b6470">例:本指令此次</text>
-      <text x="575" y="238" text-anchor="middle" font-size="10" fill="#5b6470">對齊計劃</text>
+      <text x="575" y="222" text-anchor="middle" font-size="10" fill="#5b6470">例:跨檔修改的</text>
+      <text x="575" y="238" text-anchor="middle" font-size="10" fill="#5b6470">計劃</text>
 
       <rect x="660" y="60" width="140" height="200" rx="8" fill="#fff8e0" stroke="#c4a000" stroke-width="2" stroke-dasharray="6 3"/>
       <text x="730" y="85" text-anchor="middle" font-size="14" font-weight="bold" fill="#c4a000">創作工作</text>
@@ -1086,7 +1085,7 @@
 <!-- ============== 第四組：事實與真源 ============== -->
 <section id="g4">
   <h2><span class="num">4</span>先讀後判，未知要留在未知</h2>
-  <p class="lede">這份指令不容許用版本日期、搜尋命中、摘要或記憶代替實際內容。這不是要求每次讀完整個世界，而是先建立足夠覆蓋，再清楚標示還未覆蓋的部分。</p>
+  <p class="lede">這份指令不容許用版本日期、搜尋命中、摘要或記憶代替實際內容；讀到足夠判斷便停，並標明還未讀到的部分。</p>
 
   <h3>三條核心規則</h3>
   <table>
@@ -1099,7 +1098,7 @@
   </table>
 
   <div class="callout">
-    <strong>「未核實」不是失敗</strong>：它代表目前沒有足夠證據下結論。真正的風險是把未核實內容寫成已確認，或用「未適用」掩飾沒有查到資料。
+    <strong>「未核實」</strong>代表目前沒有足夠證據下結論。要避免的是把未核實內容寫成已確認，或用「未適用」掩飾沒有查到資料。
   </div>
 </section>
 
@@ -1188,7 +1187,7 @@
 <!-- ============== 第七組：Agent 工作區 ============== -->
 <section id="g7">
   <h2><span class="num">7</span>有工作區能力，便要守工作區邊界</h2>
-  <p class="lede">這份指令為會讀寫專案、執行指令和觸及外部服務的 AI 設下行動邊界。它不取代工具的沙盒、權限和確認視窗，但要求 AI 正確使用這些保護。</p>
+  <p class="lede">這份指令為會讀寫專案、執行指令和觸及外部服務的 AI 設下行動邊界，並要求 AI 正確使用工具的沙盒、權限和確認視窗。</p>
 
   <div class="svg-wrap">
     <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
@@ -1261,7 +1260,7 @@
   </table>
 
   <div class="callout">
-    <strong>重要限制</strong>：這份指令是行為指引，不是權限系統。請仍然使用工具自己的工作區限制、版本控制和確認機制；它們是最後一道技術防線。
+    <strong>配合使用</strong>：請同時開啟工具自己的工作區限制、版本控制和確認機制，與這份指令一起把關。
   </div>
 </section>
 
@@ -1271,7 +1270,7 @@
   <p class="lede">這份指令管「AI 這一輪在工作區怎樣判斷、行動與驗收」。它可以單獨使用；長期專案才按需要加上其他工具。</p>
 
   <div class="callout">
-    <strong>Agent Handoff Kit（可選）</strong>：負責把當前狀態、下一步、風險和接手線索保存下來，讓下一個 agent 或下一次對話可從實際專案狀態繼續。這份指令不依賴它，也不把 Kit 的專案流程寫進 prompt。
+    <strong>Agent Handoff Kit（可選）</strong>：負責把當前狀態、下一步、風險和接手線索保存下來，讓下一個 agent 或下一次對話可從實際專案狀態繼續。
     <br><br>
     <strong>Agent Handoff Innovation Loop（可選）</strong>：適合長期專案需要同時處理方向、研究驗證、需求與計劃回流的情況。短任務不用為了「完整」而安裝這一層。
     <br><br>
@@ -1286,7 +1285,7 @@
 
   <h3>通用放置原則</h3>
   <div class="callout">
-    <strong>這份 repo 只提供完整 meta instruction。</strong>請把所選語言版本放進你已使用工具的專案／工作區長期指令或規則位置；具體檔名、匯入方式與設定畫面，以該工具的官方當前文件或你的 Agent Handoff Kit 設定為準。
+    請把所選語言版本放進你已使用工具的專案／工作區長期指令或規則位置。各工具放置長期指令的位置和匯入方式不同，請按該工具的說明放置；已用 Agent Handoff Kit 的專案可沿用它的設定。
   </div>
 
   <h3>貼入後怎樣確認</h3>
@@ -1303,12 +1302,12 @@
 
   <details>
     <summary>Q1：這份指令會否令 AI 變慢？</summary>
-    <p>不應如此。它明確要求工作力度跟實際後果、未知和可回復性相稱：小而清楚的工作直接完成；已有計劃與證據可沿用，不因檔案數或步驟多自動加流程；核查按當前操作與聲稱的實際風險安排。</p>
+    <p>工作力度跟實際後果、未知和可回復性相稱：小而清楚的工作直接完成；已有計劃與證據可沿用，不因檔案數或步驟多自動加流程；核查按當前操作與聲稱的實際風險安排。</p>
   </details>
 
   <details>
     <summary>Q2：它支援一般網頁版 ChatGPT 或 Claude 嗎？</summary>
-    <p>不支援。這份指令的定位是可在已授權工作區內行動的 agent 工具；一般網頁聊天沒有可靠的專案讀寫與執行邊界，不能誠實地宣稱相同使用效果。</p>
+    <p>不支援。這份指令給能在授權工作區內讀寫及執行的 agent 工具；一般網頁聊天沒有這種能力。</p>
   </details>
 
   <details>

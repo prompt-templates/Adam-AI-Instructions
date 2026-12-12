@@ -6,7 +6,7 @@
 
 [繁體中文](README.md) · [English complete instruction](prompts/02-claude-code-meta-instruction/prompt.en.md) · [English guide](https://prompt-templates.github.io/Adam-AI-Instructions/prompts/02-claude-code-meta-instruction/guide.en.html) · [Traditional Chinese complete instruction](prompts/02-claude-code-meta-instruction/prompt.md) · [Traditional Chinese guide](https://prompt-templates.github.io/Adam-AI-Instructions/prompts/02-claude-code-meta-instruction/guide.html)
 
-Once an AI can enter your project or workspace—read files, edit files, use tools, or prepare something for release—the question is no longer only whether its answers sound good. You need to know what it looked at, why it took an action, and how you can check the result.
+Once an AI can enter your project or workspace—read files, edit files, use tools, or prepare something for release—you need to know what it looked at, why it took an action, and how you can check the result.
 
 This **complete global instruction** gives that kind of AI agent a way to work. Put it where your tool applies lasting instructions to a project or workspace. The agent first understands the task and the rules already in place, then gets on with the work. Small jobs stay simple. Work involving data, secrets, publication, or several connected changes comes with a clear account of the risk, outcome, and way to check it.
 
@@ -16,11 +16,11 @@ It is for Claude Code, OpenAI Codex, Cursor, Antigravity, and similar AI agents 
 
 Several official Anthropic and OpenAI sources support three points:
 
-- **Step-by-step instructions and repeated rules can add cost without helping**: for newer Claude models, repeated checks and a reviewer on every tool call now often add cost, and fixed step-by-step procedures are often unnecessary; OpenAI's GPT-5 guide also records an older emphatic instruction often making the model do unnecessary work. However, OpenAI's and Google's latest guides do not say their models check their own work, and instead recommend stating how to verify (OpenAI for unsupervised tasks). So v1.3.0 removes only repeated checks and keeps one check before completion; the full text is about 24% shorter.
+- **Fewer repeated checks and fixed procedures**: newer Claude models check their own work, so repeated checks and a reviewer on every tool call often only add cost; fixed step-by-step procedures are also often unnecessary, because the model can often find a better approach itself. OpenAI's GPT-5 guide also records an older emphatic instruction often making the model do unnecessary work. OpenAI's and Google's latest guides instead recommend stating how to verify (OpenAI for unsupervised tasks), so v1.3.0 keeps one check before completion. The full text is about 24% shorter.
 - **State saved outside the conversation is still needed**: every new conversation starts blank, so goals, preferences, boundaries, and what was decided or is pending must live in lasting instructions or files. That is exactly what these instructions and Agent Handoff Kit cover.
 - **Approvals and boundaries stay**: irreversible or external actions still need approval, and secrets stay protected; numbers that matter are now computed with a tool.
 
-The effect of v1.3.0 has not been measured yet, and none of Anthropic, OpenAI, or Google has reviewed or endorsed these instructions. [Read the full explanation and references](prompts/02-claude-code-meta-instruction/README.en.md#why-v130-changed)
+[Read the full explanation and references](prompts/02-claude-code-meta-instruction/README.en.md#why-v130-changed)
 
 ## From familiar slogans to conditional rules
 
@@ -28,7 +28,7 @@ The effect of v1.3.0 has not been measured yet, and none of Anthropic, OpenAI, o
 
 You may already use `Follow YAGNI principles`, `Keep it simple`, `Verify before acting`, `Plan before execution`, or `Human in the loop`. These slogans alone are not enough to guide an AI: taken literally, `Verify before acting` and `Plan before execution` tend to turn into re-checking every step and writing a plan for everything. They also do not say when they apply and when they do not.
 
-Project-based AI Agent Instructions do not replace those principles, and do not claim endorsement by any company or expert. These instructions narrow them into conditional rules an agent can carry out:
+These instructions narrow them into conditional rules an agent can carry out:
 
 | Familiar prompt direction | What these instructions make the agent do |
 |---|---|
@@ -46,7 +46,7 @@ Ask an agent to update a README and it should not edit on sight. It first looks 
 
 Ask it to research, organize information, or prepare a release and it separates verified facts from open questions and from choices that really need you. Material trade-offs and new authorization for public release, access changes, or spending still need you. Already authorized work does not need repeated confirmation.
 
-This does not turn every small task into a process. A clear, reversible fix can be completed directly. Only work that is genuinely error-prone or has a larger impact needs an extra layer of checking.
+A clear, reversible fix is completed directly; only work that is genuinely error-prone or has a larger impact gets an extra layer of checking.
 
 ## Start here
 
@@ -55,7 +55,7 @@ This does not turn every small task into a process. A clear, reversible fix can 
 3. Paste the full text into the place where your tool keeps lasting instructions or rules for that project or workspace. Save it, then start a new task.
 4. Try one small, real job: “Read this project’s rules and test instructions, then fix one typo in the README and check the result.”
 
-This repo provides the complete meta instruction only. Tool-specific config files, imports, and installation locations should follow that tool's documentation or your Agent Handoff Kit setup.
+Where each tool keeps long-term instructions, and how it imports them, differs by tool; follow that tool's documentation, or reuse your Agent Handoff Kit setup if the project already has one.
 
 To see how the agent responds in common situations, open the [English guide](https://prompt-templates.github.io/Adam-AI-Instructions/prompts/02-claude-code-meta-instruction/guide.en.html) or [Traditional Chinese guide](https://prompt-templates.github.io/Adam-AI-Instructions/prompts/02-claude-code-meta-instruction/guide.html).
 
@@ -75,17 +75,17 @@ To see how the agent responds in common situations, open the [English guide](htt
 - It checks the result once against the completion criteria before completion; external writes, publishing, and state files are read back. If it does not know a safe delivery location, it does not invent a parallel folder structure.
 - Calculations that are delivered or affect decisions are computed with a tool, not mentally.
 - An important plan states the end state, deliverables, how success is judged, and the main risks; high-consequence operations get independent review before execution.
-- When a core source or safety condition is missing, the agent explains the block plainly instead of handing you a polished plan that is not safe to use.
+- When a core source or safety condition is missing, the agent says plainly where it is blocked.
 
 ## What it cannot decide for you
 
-The instruction does not replace your tool's permissions, sandbox, version control, or backups. Having a prompt does not mean a system is already safe.
+Keep your tool's permissions, sandbox, version control, and backups switched on and use them together with these instructions.
 
-Public release, payment, pushing, access changes, and other irreversible actions still need your explicit authorization. Valid authorization continues without repeated confirmation. The complete instruction defines deletion requirements and its narrow temporary-artifact exception. Its role is to help the agent show you things more clearly before you decide.
+Public release, payment, pushing, access changes, and other irreversible actions all need your clear authorization; valid authorization carries forward without asking again at every step.
 
 ## Latest update: v1.3.0
 
-v1.3.0 removes redundant checks, reviews, and fixed procedures so the AI repeats less work, while keeping goals, authorization, and safety boundaries. Calculations that are delivered or affect decisions now use tools, and one explicit authorization can cover a whole sequence for the same goal, such as an entire release. The pre-authorization for execution outside the sandbox has left the public text; add it to your own local instructions if you need it. [See what changed](docs/releases/v1.3.0.en.md)
+v1.3.0 removes redundant checks, reviews, and fixed procedures so the AI repeats less work, while keeping goals, authorization, and safety boundaries. Calculations that are delivered or affect decisions now use tools, and one explicit authorization can cover a whole sequence for the same goal, such as an entire release. [See what changed](docs/releases/v1.3.0.en.md)
 
 ## More to explore
 

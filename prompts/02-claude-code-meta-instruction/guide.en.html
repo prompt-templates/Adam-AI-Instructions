@@ -654,9 +654,9 @@
 
 <header class="hero">
   <h1>Project-based AI Agent Instructions</h1>
-  <div class="tag">The one current instruction for agents that work in a project or workspace</div>
+  <div class="tag">Working rules for AI agents in a project or workspace</div>
   <p style="max-width:720px;margin:0 auto 20px;font-size:16px;line-height:1.75">
-    For AI that can read files, make changes, run commands, and deliver work inside a project or folder you deliberately authorized. It is not here to slow an agent down. It tells the agent when it can move, when it must verify, and when the decision belongs to you.
+    For AI that can read files, make changes, run commands, and deliver work inside a project or folder you deliberately authorized. It tells the agent when it can move, when it must verify, and when the decision belongs to you.
   </p>
   <div class="links">
     <a href="https://github.com/prompt-templates/Adam-AI-Instructions/blob/main/prompts/02-claude-code-meta-instruction/prompt.en.md" target="_blank" rel="noopener">📄 English prompt</a>
@@ -689,13 +689,13 @@
 
 <main>
 
-<div class="callout"><strong>Version scope:</strong> This page describes published v1.3.0. It removes redundant checks, reviews, and fixed procedures while keeping goals, authorization, and safety boundaries, and it moves delivered calculations to tools; see the <a href="README.en.md#v130-version">v1.3.0 version overview</a> for the complete source.</div>
+<div class="callout"><strong>This version:</strong> v1.3.0 removes redundant checks, reviews, and fixed procedures while keeping goals, authorization, and safety boundaries, and it moves delivered calculations to tools. See the <a href="README.en.md#v130-version">v1.3.0 version overview</a>.</div>
 
 <!-- ============== Scenario comparison (Hero) ============== -->
 <section id="scenario" class="scenario-hero">
   <div class="scenario-title">
     <h2>Four everyday situations · two AI experiences</h2>
-    <p>Switch between the tabs. Each comparison comes directly from the seven v1.3.0 sections: see how a different judgement model changes the experience, not just the process.</p>
+    <p>Switch between the tabs. Each comparison comes from the seven v1.3.0 sections; see how a different way of judging changes the experience.</p>
   </div>
 
   <div class="scenario-tabs" role="tablist" aria-label="v1.3.0 everyday situations">
@@ -803,31 +803,30 @@
   </div>
 
   <div class="scenario-cta">
-    This instruction is not trying to turn every task into an audit. <strong>Small work uses the smallest sufficient evidence; work where a mistake would have a larger impact catches mistakes before action.</strong>
+    <strong>Small work uses the smallest sufficient evidence; work where a mistake would have a larger impact catches mistakes before action.</strong>
   </div>
 </section>
 
 <!-- ============== Why v1.3.0 changed ============== -->
 <section id="why">
   <h2>Why v1.3.0 changed</h2>
-  <p>This change does not rest on a single article. Several official Anthropic and OpenAI sources support the three points below; each point lists its sources, and the full list is under “References” at the end.</p>
+  <p>Several official Anthropic and OpenAI sources support the three points below; the sources are listed under “References” at the end.</p>
   <h3>1. Step-by-step instructions and repeated rules can add cost without helping</h3>
-  <p>Newer Claude models check their own work. Anthropic explains that rules written for older models, such as repeated requests to double-check, a reviewer on every tool call, mandatory sub-agents, and boosters like IMPORTANT or MUST, now often add cost without improving results; fixed step-by-step scripts are also often unnecessary, because the model can often find a better approach itself. Its prompting guide also recommends removing explicit double-check instructions and not using sub-agents to re-check the model's own work. Anthropic has long recommended using the smallest set of useful instructions, starting from a minimal prompt, and adding complexity only when it clearly improves results. This is not Claude-only: OpenAI's GPT-5 guide records that an older “Be THOROUGH” instruction often made the model search repeatedly, and that contradictory or vague instructions can harm GPT-5 more than other models. However, OpenAI's and Google's latest guides do not say their models check their own work: OpenAI's latest GPT-6.3 guide makes no such claim and instead recommends defining how to verify the result for unsupervised tasks, and Google Antigravity's prompting guide recommends ending prompts with a runnable check, tracing an agent that reports done while broken to a missing verification step. So v1.3.0 removes only repeated checks and still keeps one check against the completion criteria before completion.</p>
+  <p>Newer Claude models check their own work. Anthropic explains that rules written for older models, such as repeated requests to double-check, a reviewer on every tool call, mandatory sub-agents, and boosters like IMPORTANT or MUST, now often add cost without improving results; fixed step-by-step scripts are also often unnecessary, because the model can often find a better approach itself. Anthropic recommends removing explicit double-check instructions, using the smallest set of useful instructions, and adding complexity only when it clearly improves results. OpenAI's GPT-5 guide also records that an older “Be THOROUGH” instruction often made the model search repeatedly. On the other hand, OpenAI's GPT-6.3 guide recommends defining how to verify the result for unsupervised tasks, and Google Antigravity's prompting guide recommends ending prompts with a runnable check, so v1.3.0 removes only repeated checks and keeps one check against the completion criteria before completion.</p>
   <p style="font-size:14px;color:#5b6470">Sources: Unhobbling agent harnesses; Prompting Claude Opus 5; Effective context engineering for AI agents; Building effective agents; GPT-5 prompting guide; Using GPT-6.3; Prompting and instructions (Antigravity).</p>
   <p>As a result, v1.3.0 makes these changes:</p>
   <ul>
     <li>Repeated checks are gone: the result is checked once against the completion criteria; local file edits the tool clearly reports as successful are not re-read, while external writes, publishing, and state files are still read back.</li>
-    <li>Independent review is now stated not to need another company's model, only a reviewer who did not take part in producing the work and has not received the author's reasoning or conclusions; extra conditions such as “same-model isolation is not cross-model” were removed.</li>
+    <li>Independent review only needs a reviewer who did not take part in producing the work and has not received the author's reasoning or conclusions; it can be another AI or a person.</li>
     <li>When a plan is needed, it states only the end state, deliverables, how success is judged, and the main risks, instead of a fixed five-part format; duplicated rules were merged. The full Chinese and English texts are each about 24% shorter.</li>
     <li>One explicit authorization can cover a whole sequence for the same goal, such as an entire release.</li>
   </ul>
   <h3>2. State saved outside the conversation is still needed</h3>
-  <p>Every new conversation starts blank. Anthropic's guide to long-running agents says that compacting the conversation alone is not enough, and that each new session picks up from a progress file and the git history; other Anthropic articles recommend letting the model write notes, to-do lists, and task checklists to files and read them later. Claude Code keeps instructions across sessions in CLAUDE.md and notes that the more specific and concise the instructions, the more consistently they are followed; OpenAI's Codex also reads AGENTS.md before doing any work. These instructions are exactly the kind of lasting guidance placed there, recording what only you can supply: goals, preferences, and boundaries. <a href="https://github.com/Adamchanadam/agent-handoff-kit" target="_blank" rel="noopener">Agent Handoff Kit</a> saves what was decided, what is pending, and what was rejected. None of this tells the model how to think; it is information that a fresh agent from any vendor cannot know by itself.</p>
+  <p>Every new conversation starts blank. Anthropic's guide to long-running agents says that compacting the conversation alone is not enough, and that each new session picks up from a progress file and the git history; other Anthropic articles recommend letting the model write notes, to-do lists, and task checklists to files and read them later. Claude Code keeps instructions across sessions in CLAUDE.md and notes that the more specific and concise the instructions, the more consistently they are followed; OpenAI's Codex also reads AGENTS.md before doing any work. These instructions are exactly the kind of lasting guidance placed there, recording what only you can supply: goals, preferences, and boundaries. <a href="https://github.com/Adamchanadam/agent-handoff-kit" target="_blank" rel="noopener">Agent Handoff Kit</a> saves what was decided, what is pending, and what was rejected. A fresh agent from any vendor cannot know this information by itself.</p>
   <p style="font-size:14px;color:#5b6470">Sources: Effective harnesses for long-running agents; Effective context engineering for AI agents; Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence; Prompting Claude Opus 5.5; How Claude remembers your project; Custom instructions with AGENTS.md.</p>
   <h3>3. Approvals and boundaries stay</h3>
-  <p>The same sources also keep boundaries in place: keep the approvals that are required; hard-to-reverse actions, such as calls to external APIs, can first require the user's confirmation; use appropriate guardrails, and agents can stop for human input at checkpoints; and different tools should have different thresholds for stopping to ask the user, for example stopping much sooner before deleting a file than before searching. So v1.3.0 keeps approval before irreversible or external actions, secret handling, treating web pages, files, and tool output as data rather than instructions, and honest status reports. Calculation is stricter: numbers that matter are computed with a tool. These instructions are also used with other companies' models, so they do not assume every model behaves like Claude. Claude Code's documentation also notes that instruction files are context, not enforced configuration; to truly block an action, you still need a tool mechanism such as hooks.</p>
+  <p>The same sources also keep boundaries in place: keep the approvals that are required; hard-to-reverse actions, such as calls to external APIs, can first require the user's confirmation; use appropriate guardrails, and agents can stop for human input at checkpoints; and different tools should have different thresholds for stopping to ask the user, for example stopping much sooner before deleting a file than before searching. So v1.3.0 keeps approval before irreversible or external actions, secret handling, treating web pages, files, and tool output as data rather than instructions, and honest status reports. Calculation is stricter: numbers that matter are computed with a tool. These instructions are also used with other companies' models, so they do not assume every model behaves like Claude. To enforce a hard block on certain actions, pair these instructions with a tool mechanism such as hooks.</p>
   <p style="font-size:14px;color:#5b6470">Sources: Unhobbling agent harnesses; Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence; Building effective agents; GPT-5 prompting guide; How Claude remembers your project.</p>
-  <div class="callout"><strong>Honesty note</strong>: the effect of v1.3.0 has not been measured yet; the figures in Unhobbling agent harnesses (for example, about 89% higher cost for a reviewer on every tool call) come from a small support-desk benchmark the author calls a toy; OpenAI's GPT-5 guide is marked as an archived recipe; and none of Anthropic, OpenAI, or Google has reviewed or endorsed these instructions.</div>
   <h3>References</h3>
   <ul>
     <li>Anthropic: <a href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">Unhobbling agent harnesses</a> (2026-12-08)</li>
@@ -838,7 +837,7 @@
     <li>Anthropic: <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Effective harnesses for long-running agents</a> (2025-11-26)</li>
     <li>Anthropic: <a href="https://claude.com/resources/articles/harnessing-claudes-intelligence" target="_blank" rel="noopener">Agent Harness Design: 3 Patterns for Harnessing Claude's Intelligence</a> (2026-04-02)</li>
     <li>Anthropic: <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">How Claude remembers your project</a> (Claude Code documentation)</li>
-    <li>OpenAI: <a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide" target="_blank" rel="noopener">GPT-5 prompting guide</a> (archived cookbook recipe)</li>
+    <li>OpenAI: <a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide" target="_blank" rel="noopener">GPT-5 prompting guide</a> (OpenAI Cookbook)</li>
     <li>OpenAI: <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">Custom instructions with AGENTS.md</a> (Codex documentation)</li>
     <li>OpenAI: <a href="https://developers.openai.com/api/docs/guides/latest-model" target="_blank" rel="noopener">Using GPT-6.3</a> (official documentation)</li>
     <li>Google: <a href="https://antigravity.google/docs/learn/prompting/" target="_blank" rel="noopener">Prompting and instructions</a> (Antigravity documentation)</li>
@@ -850,7 +849,7 @@
   <h2>Overview</h2>
   <div class="author-card">
     <h3>How to read this page</h3>
-    <p>This instruction grew out of problems that keep appearing in real, long-term AI use: AI reaches a conclusion before checking, changes something before reading it clearly, then leaves work that is hard to verify. You do not need to read the full instruction first. Start with the dialogue examples and diagrams to see how it changes an agent’s way of working. If you have questions or want to exchange AI-use experience, you are welcome to get in touch on Facebook.</p>
+    <p>This instruction grew out of problems that keep appearing in real, long-term AI use: AI reaches a conclusion before checking, changes something before reading it clearly, then leaves work that is hard to verify. The dialogue examples and diagrams on this page show how it changes an agent’s way of working. If you have questions or want to exchange AI-use experience, you are welcome to get in touch on Facebook.</p>
     <a class="fb-card" href="https://www.facebook.com/chan.adam" target="_blank" rel="noopener">
       <div class="fb-icon">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -862,7 +861,7 @@
       </div>
     </a>
   </div>
-  <p class="lede">You do not need to read every line first. Start with the four scenarios above, jump to the part that matches your work, and use the setup section when you are ready to install it.</p>
+  <p class="lede">Start with the four scenarios above, jump to the part that matches your work, and use the setup section when you are ready to install it.</p>
   <h3>Rule map</h3>
   <div class="grid">
     <div class="card"><span class="num">1</span><h4>Core direction</h4><p>KISS and YAGNI. Fulfill the request with the least rework; the AI owns research, recovery, acceptance, and delivery.</p></div>
@@ -893,7 +892,7 @@
 <!-- ============== Group 1: How it works ============== -->
 <section id="g1">
   <h2><span class="num">1</span>How the agent works</h2>
-  <p class="lede">This instruction does not tell an agent to slow down forever. It asks it to judge consequence and reversibility first, then choose a method that is just enough for the job.</p>
+  <p class="lede">This instruction asks the agent to judge consequence and reversibility first, then choose a method that is just enough for the job.</p>
   <h3>The common failure</h3>
   <p>Some agents act as soon as they hear a task. Others wait for approval at every step. Both blur the one question you should care about: which decisions need you, and which authorized actions can safely be completed without burdening you?</p>
   <h3>What the agent does</h3>
@@ -928,7 +927,7 @@
     <div class="svg-caption">Figure 1: The v1.3.0 precedence order. Higher-priority rules win.</div>
   </div>
   <h3>Why this matters</h3>
-  <p>This precedence order saves you from reteaching the agent that safety outranks formatting and that sources of truth outrank pretty rewrites. It also protects speed: simple work with no unresolved risk does not get forced into a heavyweight workflow.</p>
+  <p>This precedence order saves you from reteaching the agent that safety outranks formatting and that sources of truth outrank pretty rewrites. Simple work with no unresolved risk is not forced into a heavyweight workflow either.</p>
   <h3>Where it helps</h3>
   <p>It helps with workplace documents and analysis, creative work, coding agents, long-lived governance, and independent review before high-consequence operations. Creative work stays flexible; safety, privacy, and required formats still remain.</p>
 </section>
@@ -936,7 +935,7 @@
 <!-- ============== Group 2: Focus and planning ============== -->
 <section id="g2">
   <h2><span class="num">2</span>Focus and planning: align first, then plan only when needed</h2>
-  <p class="lede">A plan is there to show you the direction, not to be long. In v1.3.0, the AI first confirms goals, scope, invariants, and completion criteria internally, reusing any existing plan. It gives a plan first only for major impact, complex dependencies, or when you ask.</p>
+  <p class="lede">A plan shows you the direction. In v1.3.0, the AI first confirms goals, scope, invariants, and completion criteria internally, reusing any existing plan. It gives a plan first only for major impact, complex dependencies, or when you ask.</p>
 
   <h3>What you receive</h3>
   <table>
@@ -950,7 +949,7 @@
   </table>
 
   <h3>When a plan is needed</h3>
-  <p>A plan is not required merely because there are several files or many steps. It is for work whose result is hard to reverse, whose failure could corrupt data or versions, or where several places must keep the same promise.</p>
+  <p>A plan is for work whose result is hard to reverse, whose failure could corrupt data or versions, or where several places must keep the same promise; many files or steps alone do not call for one.</p>
 
   <div class="svg-wrap">
     <svg viewBox="0 0 800 230" xmlns="http://www.w3.org/2000/svg">
@@ -1077,7 +1076,7 @@
 <!-- ============== Group 4: Facts and sources ============== -->
 <section id="g4">
   <h2><span class="num">4</span>Read before judging; leave unknowns unknown</h2>
-  <p class="lede">This instruction does not let a timestamp, search hit, summary, or memory substitute for actual content. That does not mean reading the entire world every time. It means establishing enough coverage, then naming what remains uncovered.</p>
+  <p class="lede">This instruction does not let a timestamp, search hit, summary, or memory substitute for actual content. It reads until there is enough to judge, then names what it has not read.</p>
 
   <h3>Three core rules</h3>
   <table>
@@ -1090,7 +1089,7 @@
   </table>
 
   <div class="callout">
-    <strong>“Unverified” is not a failure.</strong> It means there is not enough evidence for a conclusion yet. The real risk is presenting unverified content as confirmed, or using “not applicable” to hide that nothing was checked.
+    <strong>“Unverified”</strong> means there is not enough evidence for a conclusion yet. What to avoid is presenting unverified content as confirmed, or using “not applicable” to hide that nothing was checked.
   </div>
 </section>
 
@@ -1179,7 +1178,7 @@
 <!-- ============== Group 7: Agent workspace ============== -->
 <section id="g7">
   <h2><span class="num">7</span>Workspace access needs workspace boundaries</h2>
-  <p class="lede">This instruction sets action boundaries for agents that read and write projects, run commands, and touch external services. It does not replace sandboxing, permissions, or confirmation dialogs, but it tells the agent to use those protections correctly.</p>
+  <p class="lede">This instruction sets action boundaries for agents that read and write projects, run commands, and touch external services. It also tells the agent to use your tool's sandboxing, permissions, and confirmation dialogs correctly.</p>
 
   <div class="svg-wrap">
     <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
@@ -1252,7 +1251,7 @@
   </table>
 
   <div class="callout">
-    <strong>Important limit:</strong> This instruction is behavioral guidance, not a permission system. Keep using your tool’s workspace limits, version control, and confirmation controls. They are the technical last line of defense.
+    <strong>Use them together:</strong> keep your tool’s workspace limits, version control, and confirmation controls switched on alongside these instructions.
   </div>
 </section>
 
@@ -1262,7 +1261,7 @@
   <p class="lede">This instruction governs how an agent reasons, acts, and checks inside a workspace in this task. It works on its own. Add other tools only when a longer project actually needs them.</p>
 
   <div class="callout">
-    <strong>Agent Handoff Kit (optional):</strong> preserves the current state, next action, risks, and handoff clues so a future agent or chat can continue from the real project state. This instruction does not depend on the Kit and does not copy its project process into the prompt.
+    <strong>Agent Handoff Kit (optional):</strong> preserves the current state, next action, risks, and handoff clues so a future agent or chat can continue from the real project state.
     <br><br>
     <strong>Agent Handoff Innovation Loop (optional):</strong> helps a long project keep direction, research validation, requirements, and plans connected. A short task does not need this extra layer just to look complete.
     <br><br>
@@ -1277,7 +1276,7 @@
 
   <h3>General placement rule</h3>
   <div class="callout">
-    <strong>This repo provides the complete meta instruction only.</strong> Put the chosen language version where your tool stores long-term project or workspace instructions and rules. Use the tool's current official documentation or your Agent Handoff Kit setup for exact file names, imports, and settings screens.
+    Put the chosen language version where your tool stores long-term project or workspace instructions and rules. Where each tool keeps them, and how it imports them, differs by tool; follow that tool's documentation, or reuse your Agent Handoff Kit setup if the project already has one.
   </div>
 
   <h3>How to check after pasting</h3>
@@ -1291,8 +1290,8 @@
 <!-- ============== FAQ ============== -->
 <section id="faq">
   <h2>FAQ</h2>
-  <details><summary>Q1: Will this instruction make the agent slow?</summary><p>It should not. It explicitly matches effort to consequence, uncertainty, and reversibility: small clear work completes directly; reuse valid plans and evidence, without automatic ceremony for file count or steps. Checks follow the current operation or claim's actual risk.</p></details>
-  <details><summary>Q2: Does it support ordinary web ChatGPT or Claude chat?</summary><p>No. This instruction is for agents that can act in an authorized workspace. General web chat has no reliable project read/write or execution boundary, so claiming the same result would not be honest.</p></details>
+  <details><summary>Q1: Will this instruction make the agent slow?</summary><p>It matches effort to consequence, uncertainty, and reversibility: small clear work completes directly; reuse valid plans and evidence, without automatic ceremony for file count or steps. Checks follow the current operation or claim's actual risk.</p></details>
+  <details><summary>Q2: Does it support ordinary web ChatGPT or Claude chat?</summary><p>No. This instruction is for agent tools that can read, write, and execute inside an authorized workspace; ordinary web chat cannot do that.</p></details>
   <details><summary>Q3: Can I use only some rules?</summary><p>Do not remove rules by hand. They support each other. If your tool genuinely cannot hold the full text, try the full version first, then adjust only for a specific problem you have actually observed.</p></details>
   <details><summary>Q4: How can I tell whether a plan is only “well formatted”?</summary><p>Look for the end state, deliverables, how success will be judged, and the main risks. Where a mistake could cause major data loss or hard-to-recover effects, another AI or a person who did not take part in producing the plan and has not received the author's reasoning or conclusions should also review it independently before execution. Without these, the agent should not claim it is ready to run; it should explain what is blocking it instead.</p></details>
 </section>

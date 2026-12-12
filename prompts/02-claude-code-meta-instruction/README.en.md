@@ -62,17 +62,17 @@ These instructions give that kind of agent a clear way to work. The agent needs 
 
 ## From familiar principles to working rules
 
-![How familiar AI principles become working rules in Project-based AI Agent Instructions](images/prompt-02-principles-en.png)
+![How familiar AI slogans are narrowed into conditional rules in Project-based AI Agent Instructions](images/prompt-02-principles-en.png)
 
 This instruction does not provide built-in knowledge of research, code, law, or any industry. It governs how an agent uses the user's request, project files, tools, permissions, and checkable sources.
 
-You may already use `Follow YAGNI principles`, `Keep it simple`, `Verify before acting`, `Plan before execution`, or `Human in the loop`. Those principles are useful, but on their own they usually do not define conditions, stopping points, or exceptions. These instructions turn them into working rules:
+You may already use `Follow YAGNI principles`, `Keep it simple`, `Verify before acting`, `Plan before execution`, or `Human in the loop`. These slogans alone are not enough to guide an AI: taken literally, `Verify before acting` and `Plan before execution` tend to turn into re-checking every step and writing a plan for everything, and on their own they usually do not define conditions, stopping points, or exceptions. These instructions narrow them into conditional working rules:
 
 | Familiar prompt direction | What the short phrase leaves open | How these instructions make it operational |
 |---|---|---|
 | `Follow YAGNI principles` / `Keep it simple` | What can be omitted, and what is still required for this delivery. | Within the user goal and explicit scope, match effort to consequence, uncertainty, and reversibility. Include only issues that block acceptance, were caused by the change, or make the delivery inconsistent. Make the smallest sufficient related change, without letting persistence, sync, or governance expand the task automatically. |
-| `Verify before acting` | What to verify, and what to do when sources conflict. | Check source coverage for complex work. Separate source, date, fact, inference, and what remains unverified. |
-| `Plan before execution` | Whether small work needs a long plan, and when a plan is reliable. | Confirm goals and completion criteria for complex work internally. Give a plan first only for major impact, complex dependencies, or a user request, stating the end state, deliverables, how success is judged, and the main risks. |
+| `Verify before acting` | What to verify, and what to do when sources conflict. | Read the original source, not memory or summaries. Separate source, date, fact, inference, and what remains unverified. No repeated checks; one check against the completion criteria before completion remains. |
+| `Plan before execution` | Whether small work needs a long plan, and when a plan is reliable. | Confirm goals and completion criteria for complex work internally. Give a plan first only for major impact, complex dependencies, or a user request, stating the end state, deliverables, how success is judged, and the main risks; small work runs directly. |
 | `Human in the loop` | What safe work can proceed, and what must stop for approval. | Proceed with authorized, low-risk, reversible, no-side-effect work. Obtain appropriate explicit authorization for publishing, access changes, spending, and other external actions. Do not ask again for valid authorization; the complete instruction defines the temporary-artifact exception. |
 | `Manage context` | How to avoid long rules, search output, and stale context interfering with each other. | Read known sources directly; use search/indexes for sources not yet located. Reuse valid evidence, preserve actual progress, and do not restart completed work during recovery. |
 

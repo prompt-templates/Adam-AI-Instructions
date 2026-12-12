@@ -22,19 +22,19 @@
 
 v1.3.0 的實際效果尚未量度，Anthropic、OpenAI 及 Google 都沒有審閱或認可這份指令。[看完整說明及參考資料](prompts/02-claude-code-meta-instruction/README.md#v130-為甚麼這樣改)
 
-## 從常見原則，到可執行規則
+## 從常見口號，到有條件的規則
 
-![常見 AI 原則如何變成專案式 AI Agent 全域指令的可執行規則](prompts/02-claude-code-meta-instruction/images/prompt-02-principles-zh-hant.png)
+![常見 AI 口號如何收窄成專案式 AI Agent 全域指令的有條件規則](prompts/02-claude-code-meta-instruction/images/prompt-02-principles-zh-hant.png)
 
-你可能已見過 `Follow YAGNI principles`、`Keep it simple`、`Verify before acting`、`Plan before execution` 或 `Human in the loop`。它們方向正確，但通常沒有說明：何時適用、何時不能套用，以及 AI 要怎樣證明已做到。
+你可能已見過 `Follow YAGNI principles`、`Keep it simple`、`Verify before acting`、`Plan before execution` 或 `Human in the loop`。這些口號本身不足以指導 AI：照字面做，`Verify before acting` 和 `Plan before execution` 容易變成每一步都再檢查、事事先寫計劃。它們也沒有說明何時適用、何時不能套用。
 
-專案式 AI Agent 全域指令不是要取代這些原則，也不聲稱獲任何公司或專家背書。這份指令把它們整理成可判斷、可執行、可驗收的工作規則：
+專案式 AI Agent 全域指令不是要取代這些原則，也不聲稱獲任何公司或專家背書。這份指令把它們收窄成有條件、可執行的工作規則：
 
 | 熟悉的提示方向 | 這份指令令 Agent 實際做到 |
 |---|---|
 | `Follow YAGNI principles` / `Keep it simple` | 在使用者目標與明示範圍內，按後果、未知與可回復性決定力度；只做最小但足夠完成驗收的必要改動，不因持久化、同步或治理自動擴張任務。 |
-| `Verify before acting` | 複雜任務先確認核心真源覆蓋；分開事實、推論與未核實內容。 |
-| `Plan before execution` | 只有影響重大、相依複雜或使用者要求時，才先給計劃，講清終點、交付物、成功判斷及主要風險。 |
+| `Verify before acting` | 讀原文，不憑記憶或摘要；分開事實、推論與未核實內容。只刪重複核查，完成前仍按完成標準核對一次。 |
+| `Plan before execution` | 只有影響重大、相依複雜或使用者要求時，才先給計劃，講清終點、交付物、成功判斷及主要風險；小事直接做。 |
 | `Human in the loop` | 安全的本地工作可直接完成；推送、發布、權限與費用等動作需要相應明確授權；有效授權不重問，符合條件的本次臨時產物可自行清理。 |
 | `Manage context` | 先限制搜尋和閱讀範圍，保留高訊號內容，避免把長規則和無關資料一併塞進脈絡。 |
 

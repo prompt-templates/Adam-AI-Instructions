@@ -22,19 +22,19 @@ Several official Anthropic and OpenAI sources support three points:
 
 The effect of v1.3.0 has not been measured yet, and none of Anthropic, OpenAI, or Google has reviewed or endorsed these instructions. [Read the full explanation and references](prompts/02-claude-code-meta-instruction/README.en.md#why-v130-changed)
 
-## From familiar principles to working rules
+## From familiar slogans to conditional rules
 
-![How familiar AI principles become working rules in Project-based AI Agent Instructions](prompts/02-claude-code-meta-instruction/images/prompt-02-principles-en.png)
+![How familiar AI slogans are narrowed into conditional rules in Project-based AI Agent Instructions](prompts/02-claude-code-meta-instruction/images/prompt-02-principles-en.png)
 
-You may already use `Follow YAGNI principles`, `Keep it simple`, `Verify before acting`, `Plan before execution`, or `Human in the loop`. They point in the right direction, but usually do not say when they apply, when they do not, or how an agent should show that it followed them.
+You may already use `Follow YAGNI principles`, `Keep it simple`, `Verify before acting`, `Plan before execution`, or `Human in the loop`. These slogans alone are not enough to guide an AI: taken literally, `Verify before acting` and `Plan before execution` tend to turn into re-checking every step and writing a plan for everything. They also do not say when they apply and when they do not.
 
-Project-based AI Agent Instructions do not replace those principles, and do not claim endorsement by any company or expert. These instructions turn them into rules an agent can judge, carry out, and check:
+Project-based AI Agent Instructions do not replace those principles, and do not claim endorsement by any company or expert. These instructions narrow them into conditional rules an agent can carry out:
 
 | Familiar prompt direction | What these instructions make the agent do |
 |---|---|
 | `Follow YAGNI principles` / `Keep it simple` | Within the user goal and explicit scope, match effort to consequence, uncertainty, and reversibility; make the smallest sufficient change for acceptance, without letting persistence, sync, or governance expand the task automatically. |
-| `Verify before acting` | Check core source coverage before complex work; separate facts, inferences, and what remains unverified. |
-| `Plan before execution` | Give a plan first only for major impact, complex dependencies, or a user request, stating the end state, deliverables, how success is judged, and the main risks. |
+| `Verify before acting` | Read the original source, not memory or summaries; separate facts, inferences, and what remains unverified. No repeated checks; one check against the completion criteria before completion remains. |
+| `Plan before execution` | Give a plan first only for major impact, complex dependencies, or a user request, stating the end state, deliverables, how success is judged, and the main risks; small work runs directly. |
 | `Human in the loop` | Complete safe local work directly; require appropriate explicit authorization for pushing, publishing, access changes, and spending. Valid authorization is not asked for again; qualifying task-created temporary artifacts may be cleaned up directly. |
 | `Manage context` | Limit search and reading to the relevant scope, keep high-signal context, and avoid loading long rules or unrelated material together. |
 

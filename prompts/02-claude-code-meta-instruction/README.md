@@ -62,17 +62,17 @@ v1.3.0 因此作出以下改動：
 
 ## 從熟悉原則到可執行規則
 
-![常見 AI 原則如何變成專案式 AI Agent 全域指令的可執行規則](images/prompt-02-principles-zh-hant.png)
+![常見 AI 口號如何收窄成專案式 AI Agent 全域指令的有條件規則](images/prompt-02-principles-zh-hant.png)
 
 這份指令不提供研究、程式、法規或任何行業的內置知識。它規定 Agent 怎樣使用使用者要求、專案檔案、工具、權限和可核對來源。
 
-你可能已見過 `Follow YAGNI principles`、`Keep it simple`、`Verify before acting`、`Plan before execution` 或 `Human in the loop`。這些原則有用，但單獨使用時，往往沒有說明適用條件、停止條件或例外。這份指令把它們深化成下列工作規則：
+你可能已見過 `Follow YAGNI principles`、`Keep it simple`、`Verify before acting`、`Plan before execution` 或 `Human in the loop`。這些口號本身不足以指導 AI：照字面做，`Verify before acting` 和 `Plan before execution` 容易變成每一步都再檢查、事事先寫計劃；單獨使用時，也往往沒有說明適用條件、停止條件或例外。這份指令把它們收窄成下列有條件的工作規則：
 
 | 熟悉的提示方向 | 單句口號未說清的事 | 這份指令的落地方式 |
 |---|---|---|
 | `Follow YAGNI principles` / `Keep it simple` | 甚麼可省略，甚麼仍是本次交付必需。 | 在使用者目標與明示範圍內，按後果、未知與可回復性決定力度；只處理阻礙驗收、由修改造成或令交付矛盾的問題；作最小足夠的相關修改，不因持久化、同步或治理自動擴張任務。 |
-| `Verify before acting` | 核實甚麼、來源衝突怎樣處理。 | 複雜任務先過真源覆蓋；區分來源、日期、事實、推論及未核實內容。 |
-| `Plan before execution` | 小事會否也被迫寫長計劃；計劃怎樣才算可靠。 | 複雜工作先在內部確認目標與完成標準；影響重大、相依複雜或使用者要求時，才先給計劃，講清終點、交付物、成功判斷及主要風險。 |
+| `Verify before acting` | 核實甚麼、來源衝突怎樣處理。 | 讀原文，不憑記憶或摘要；區分來源、日期、事實、推論及未核實內容。只刪重複核查，完成前仍按完成標準核對一次。 |
+| `Plan before execution` | 小事會否也被迫寫長計劃；計劃怎樣才算可靠。 | 複雜工作先在內部確認目標與完成標準；影響重大、相依複雜或使用者要求時，才先給計劃，講清終點、交付物、成功判斷及主要風險；小事直接做。 |
 | `Human in the loop` | 哪些安全工作可自主做，哪些操作必須停下。 | 已授權、低風險、可回復、無外部副作用的步驟可直接執行；發布、權限、費用及其他外部動作取得相應明確授權；有效授權不重問，臨時產物例外見完整指令。 |
 | `Manage context` | 怎樣避免長規則、搜尋結果和舊脈絡互相干擾。 | 來源明確便直接讀，未定位才搜尋／查索引；沿用有效證據，保存真實進度，恢復時不重啟已完成工作。 |
 
